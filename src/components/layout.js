@@ -8,43 +8,49 @@
 import * as React from "react"
 import PropTypes from "prop-types"
 import { useStaticQuery, graphql } from "gatsby"
+import { useRef, useState } from "react"
+import "../styles/App.scss"
+import Nav from "../components/Nav"
+import Footer from "../components/Footer"
+import RainCanvas from "../components/RainCanvas"
 
-import Header from "./header"
-import "./layout.css"
-
-const Layout = ({ children }) => {
-  const data = useStaticQuery(graphql`
-    query SiteTitleQuery {
-      site {
-        siteMetadata {
-          title
-        }
-      }
-    }
-  `)
+const Layout = ({ children, location }) => {
+  const pageRef = useRef(null)
+  const [hireButtonState, setHireButtonState] = useState(null)
+  const [hireButtonSize, setHireButtonSize] = useState(null)
+  const [navRef, setNavRef] = useState(null)
+  const [darkMode, setDarkMode] = useState(true)
+  const childrenWithProps = React.Children.map(children, child =>
+    React.cloneElement(child, {
+      setButtonState: setHireButtonState,
+      setHireButtonSize: setHireButtonSize,
+      // location: location,
+    })
+  )
 
   return (
-    <>
-      <Header siteTitle={data.site.siteMetadata?.title || `Title`} />
-      <div
-        style={{
-          margin: `0 auto`,
-          maxWidth: 960,
-          padding: `0 1.0875rem 1.45rem`,
-        }}
-      >
-        <main>{children}</main>
-        <footer
-          style={{
-            marginTop: `2rem`,
-          }}
-        >
-          © {new Date().getFullYear()}, Built with
-          {` `}
-          <a href="https://www.gatsbyjs.com">Gatsby</a>
-        </footer>
-      </div>
-    </>
+    <div
+      className={`${
+        darkMode ? "dark-theme dark-theme-bg" : "light-theme light-theme-bg"
+      } app`}
+      ref={pageRef}
+    >
+      <Nav
+        setNavRef={setNavRef}
+        setDarkMode={setDarkMode}
+        darkMode={darkMode}
+      />
+      <RainCanvas
+        location={location}
+        pageRef={pageRef}
+        buttonState={hireButtonState}
+        buttonSize={hireButtonSize}
+        navRef={navRef}
+        darkMode={darkMode}
+      />
+      <main>{childrenWithProps}</main>
+      {location.pathname === "/contact" ? "" : <Footer />}
+    </div>
   )
 }
 

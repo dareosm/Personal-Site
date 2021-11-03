@@ -1,0 +1,119 @@
+.buttonWrapper {
+  width: 100%;
+  // margin: 0 auto;
+  // margin-top: 60px;
+  position: absolute;
+  // z-index: 1;
+  top: 400px;
+  .buttonContainer {
+    width: fit-content;
+    margin: 0 auto;
+  }
+  .hero-button {
+    background-color: transparent;
+    position: relative;
+    z-index: 1;
+    height: 70px;
+    width: 200px;
+    border: 6px solid;
+    // color: $color_header-text;
+    font-size: 18px;
+    // margin-top: 60px;
+    &:hover {
+      // background-color: $color_text-hover;
+      // color: $color_header-text;
+      cursor: pointer;
+      // border: 6px solid;
+      // border: none;
+      // border-bottom: transparent;
+    }
+  }
+  .heroButtonCanvas {
+    position: relative;
+    top: -70px;
+    display: block;
+    background-color: transparent;
+    // z-index: 0;
+    // height: 200px;
+    // width: 230px;
+    // bottom: -100%;
+    // left: -50%;
+  }
+}
+
+.home {
+  .hero {
+    height: 550px;
+    width: 100%;
+    overflow-y: hidden;
+    // background-color: gray;
+    position: relative;
+    z-index: -1;
+    // display: flex;
+
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    .heroImage {
+      // position: absolute;
+      // width: 100%;
+      // ::before {
+      //   content: "";
+      //   background-color: rgba($color: #000000, $alpha: 1);
+      // }
+    }
+    .gatsby-image-wrapper {
+      position: static;
+    }
+    .hero-text {
+      // margin: 0 auto;
+      // max-width: fit-content;
+      // color: $color_header-text;
+      position: relative;
+      top: 250px;
+      text-align: center;
+      z-index: 1;
+      h1 {
+        font-size: 32pt;
+        letter-spacing: 5px;
+        margin-bottom: 10px;
+      }
+      h2 {
+        font-size: 18pt;
+      }
+    }
+  }
+  .content {
+    // height: 800px;
+    // background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60.28%, #000000 100%),
+    //   #263038;
+    padding: 40px 30px;
+    // width: 100%;
+    // background-color: transparent;
+    position: relative;
+    z-index: 1;
+    // color: white;
+    text-align: center;
+    hr {
+      width: 50px;
+      // background-color: $color_main-text;
+      height: 10px;
+      margin: 50px auto;
+      border: none;
+    }
+
+    max-width: 1000px;
+    margin: 0 auto;
+    h1 {
+      margin-bottom: 20px;
+    }
+    p {
+      line-height: 30px;
+      margin: 20px auto;
+    }
+
+    .about {
+      margin: 50px auto;
+    }
+  }
+}

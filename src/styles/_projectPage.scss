@@ -1,0 +1,58 @@
+.project-template {
+  .carousel-root {
+    margin-bottom: 30px;
+  }
+
+  .upper-content {
+    min-height: 250px;
+    .header-content {
+      h1 {
+        // margin-top: 20px;
+      }
+    }
+    margin-bottom: 0;
+  }
+
+  .lower-content {
+    .written-content {
+      line-height: 25px;
+    }
+    .quickfacts {
+      float: right;
+      margin: 20px;
+      .designed {
+        margin-bottom: 30px;
+      }
+      .logo-wrapper {
+        margin: 10px auto;
+        img {
+          padding: 5px;
+          width: 50px;
+          height: auto;
+        }
+      }
+    }
+  }
+  .main-description {
+    h3,
+    h4,
+    h2 {
+      margin: 35px 15px 0 0;
+    }
+    img {
+      margin: 10px 0;
+    }
+    .component-content {
+      margin-bottom: 50px;
+      .image-cards {
+        display: flex;
+        justify-content: space-evenly;
+        margin: 30px 0;
+      }
+      .image-floated {
+        float: right;
+        margin: 0 10px;
+      }
+    }
+  }
+}
