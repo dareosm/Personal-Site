@@ -1,0 +1,48 @@
+import React, { useState } from "react"
+import Seo from "../../components/seo"
+import { graphql, Link } from "gatsby"
+import { GatsbyImage, getImage } from "gatsby-plugin-image"
+import ReactMarkdown from "react-markdown"
+
+// import MousePush from "../../assets/iframes/mouse-push/index.html"
+
+const projectTemplate = ({ data }) => {
+  return (
+    <>
+      <Seo title={data.strapiExperiment.slug} />
+      <div className="page-content post-template single-experiment">
+        <header className="upper-content">
+          <div className="header-content">
+            <h1>{data.strapiExperiment.title}</h1>
+          </div>
+        </header>
+        <main className="lower-content">
+          <div className="media-wrapper">
+            <img className="image" src={data.strapiExperiment.video_link}></img>
+          </div>
+          <div className="link-wrapper">
+            <h3>Check it out on CodePen:</h3>
+            <a href={data.strapiExperiment.project_link}>
+              <button>Codepen</button>
+            </a>
+          </div>
+
+          <ReactMarkdown children={data.strapiExperiment.description} />
+        </main>
+      </div>
+    </>
+  )
+}
+
+export default projectTemplate
+
+export const query = graphql`
+  query ($id: String) {
+    strapiExperiment(id: { eq: $id }) {
+      title
+      project_link
+      description
+      video_link_hd
+    }
+  }
+`

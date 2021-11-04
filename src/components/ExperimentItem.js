@@ -1,5 +1,4 @@
 import React from "react"
-import { Link } from "gatsby"
 import pixelFrame from "../assets/pixel-frame-square.png"
 import { getImage, GatsbyImage } from "gatsby-plugin-image"
 
@@ -13,12 +12,17 @@ const ExperimentItem = ({ data }) => {
         maskPosition: "center",
       }}
     >
-      <GatsbyImage image={getImage(data.cover.localFile)} />
-      <Link to={data.experimentPath}>
-        <div className="title-wrapper">
-          <h4>{data.title}</h4>
+      <GatsbyImage image={getImage(data.cover.localFile)} alt="" />
+      <img src={data.video_link} alt={data.cover.alternativeText} load></img>
+
+      <a href={data.project_link}>
+        <div className="title-container">
+          <div className="title-wrapper">
+            <h4>{data.title}</h4>
+            <h5>{data.subtitle}</h5>
+          </div>
         </div>
-      </Link>
+      </a>
     </div>
   )
 }

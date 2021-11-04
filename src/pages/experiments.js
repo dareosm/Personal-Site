@@ -1,7 +1,7 @@
 import React from "react"
 import ExperimentItem from "../components/ExperimentItem"
 import Seo from "../components/seo"
-import { StaticQuery, graphql } from "gatsby"
+import { graphql } from "gatsby"
 
 const Experiments = ({ data }) => {
   return (
@@ -21,8 +21,8 @@ const Experiments = ({ data }) => {
         </header>
         <main className="lower-content">
           <div className="item-container">
-            {data.allStrapiExperiment.nodes.map(item => {
-              return <ExperimentItem data={item} />
+            {data.allStrapiExperiment.nodes.map((item, index) => {
+              return <ExperimentItem data={item} key={index} />
             })}
           </div>
         </main>
@@ -38,9 +38,9 @@ export const query = graphql`
     allStrapiExperiment {
       nodes {
         title
-        experimentPath: gatsbyPath(
-          filePath: "/experiments/{strapiExperiment.slug}"
-        )
+        subtitle
+        project_link
+        video_link
         cover {
           localFile {
             childImageSharp {

@@ -30,28 +30,6 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     y: undefined,
   }
 
-  // class TextPixel {
-  //   constructor(x, y) {
-  //     this.y = y
-  //     this.x = x
-  //     this.hit = false
-  //   }
-  //   update() {
-  //     if (!this.hit) {
-  //       this.hit = true
-  //     }
-  //   }
-  //   draw() {
-  //     if (!this.hit) {
-  //       ctx.fillStyle = "white"
-  //     } else {
-  //       ctx.fillStyle = "#555"
-  //     }
-  //     ctx.beginPath()
-  //     ctx.fillRect(this.x, this.y, textPixelSize, textPixelSize)
-  //   }
-  // }
-
   class RainParticle {
     constructor(x, y, buttonState, buttonSize) {
       this.x = x
@@ -169,39 +147,6 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     }
   }
 
-  // const initRainCanvas = () => {
-  //   ctx.clearRect(0, 0, canvasRain.width, canvasRain.height)
-  //   ctx.fillStyle = "black"
-  //   ctx.textAlign = "center"
-  //   ctx.font = "42px PressStart2P"
-  //   ctx.fillText("Dareos Meyer", canvasRain.width / 2, 280)
-  //   ctx.font = "24px PressStart2P"
-  //   ctx.fillText("Programmer Designer Writer", canvasRain.width / 2, 310)
-  //   let scannedImageData = ctx.getImageData(
-  //     0,
-  //     0,
-  //     canvasRain.width,
-  //     canvasRain.height
-  //   )
-  //   setScannedCanvas(scannedImageData)
-  // }
-
-  // const initPixels = () => {
-  //   for (let x = 0; x < canvasRain.width; x++) {
-  //     if (x % 3 === 0) {
-  //       for (let y = 0; y < canvasRain.height; y++) {
-  //         if (y % 3 === 0) {
-  //           if (
-  //             scannedCanvas.data[y * 4 * canvasRain.width + x * 4 + 3] > 254
-  //           ) {
-  //             textPixelArray.push(new TextPixel(x, y))
-  //           }
-  //         }
-  //       }
-  //     }
-  //   }
-  // }
-
   const initParticles = () => {
     for (let i = 0; i < rainParticleNum; i++) {
       rainParticleArray.push(
@@ -279,19 +224,6 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     setRainDecreaseInterval(decreaseInterval)
   }
 
-  const initMouseParticles = () => {
-    // console.log("before", mouseParticleArray)
-    // mouseParticleArray = mouseArray.map(item => {
-    //   item.x = mouse.x + Math.random() * 10
-    //   item.y = mouse.y
-    //   return item
-    // })
-    // mouseParticleArray.map((item, index) => {
-    //   mouseParticleArray[index].x = mouse.x
-    //   mouseParticleArray[index].y = mouse.y
-    // })
-  }
-
   const scrollAdjustButtonSize = () => {
     if (buttonSize) {
       console.log(window.scrollY)
@@ -346,7 +278,6 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
   }
 
   const createMouseParticles = () => {
-    console.log(mouse.y)
     if (mouse.y <= 120) {
       let mouseParticleArray = new Array.push(
         new MouseParticle(
@@ -356,7 +287,6 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
           buttonSize
         )
       )
-      console.log(mouseParticleArray.length)
       setMouseStateParticleArray([...mouseParticleArray])
     }
   }

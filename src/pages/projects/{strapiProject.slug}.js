@@ -12,7 +12,7 @@ const projectTemplate = ({ data }) => {
   return (
     <>
       <Seo title={projectData.slug} />
-      <div className="page-content project-template">
+      <div className="page-content post-template single-project">
         <header className="upper-content">
           <div className="header-content">
             <h1>{projectData.title}</h1>
