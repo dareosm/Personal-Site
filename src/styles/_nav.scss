@@ -84,94 +84,58 @@ nav {
     }
   }
 }
+.menu-toggle {
+  position: absolute;
+  right: 20px;
+  width: fit-content;
+  visibility: hidden;
+  animation: move-nav 1s infinite ease;
+  cursor: pointer;
+  h1 {
+    font-size: 40px;
+    transform: rotateZ(90deg);
+    transition: transform 500ms ease;
+  }
+  z-index: 1;
+}
 
-@keyframes flash {
-  0% {
-    background-color: transparent;
-    box-shadow: none;
+.menu-toggle.open {
+  h1 {
+    transform: rotateZ(-90deg);
+    transition: transform 500ms ease;
   }
-  9% {
-    background-color: transparent;
-    box-shadow: none;
+}
+
+@media only screen and (max-width: 900px) {
+  .menu-toggle {
+    visibility: visible;
   }
-  10% {
-    background-color: white;
-    box-shadow: 4px 4px $blur white, -4px -4px $blur white, -4px 4px $blur white,
-      4px -4px $blur white;
+  nav {
+    transform: translateY(-360px);
+    transition: transform 500ms ease;
+    .nav-bg {
+      height: 400px;
+    }
   }
-  11% {
-    background-color: transparent;
-    box-shadow: none;
+  .link-container {
+    max-width: 700px;
+    // top: -250px;
+    position: static;
+    text-align: center;
+    .links {
+      flex-direction: column;
+      li {
+        padding: 9px 0;
+      }
+    }
+    .toggle-button {
+      position: relative;
+    }
   }
-  29% {
-    background-color: transparent;
-    box-shadow: none;
-  }
-  30% {
-    background-color: white;
-    box-shadow: 4px 4px $blur white, -4px -4px $blur white, -4px 4px $blur white,
-      4px -4px $blur white;
-  }
-  31% {
-    background-color: transparent;
-    box-shadow: none;
-  }
-  45% {
-    background-color: transparent;
-    box-shadow: none;
-  }
-  46% {
-    background-color: white;
-    box-shadow: 4px 4px $blur white, -4px -4px $blur white, -4px 4px $blur white,
-      4px -4px $blur white;
-  }
-  47% {
-    background-color: transparent;
-    box-shadow: none;
-  }
-  55% {
-    background-color: transparent;
-    box-shadow: none;
-  }
-  56% {
-    background-color: white;
-    box-shadow: 4px 4px $blur white, -4px -4px $blur white, -4px 4px $blur white,
-      4px -4px $blur white;
-  }
-  57% {
-    background-color: transparent;
-    box-shadow: none;
-  }
-  // 67% {
-  //   background-color: transparent;
-  // }
-  // 68% {
-  //   background-color: white;
-  // }
-  // 69% {
-  //   background-color: transparent;
-  // }
-  86% {
-    background-color: transparent;
-    box-shadow: none;
-  }
-  87% {
-    background-color: white;
-    box-shadow: 4px 4px $blur white, -4px -4px $blur white, -4px 4px $blur white,
-      4px -4px $blur white;
-  }
-  88% {
-    background-color: transparent;
-    box-shadow: none;
-  }
-  99% {
-    background-color: transparent;
-    box-shadow: none;
-  }
-  100% {
-    background-color: transparent;
-    box-shadow: none;
-    // box-shadow: none;
+
+  .openMenu {
+    transform: translateY(0px);
+    transition: transform 500ms ease;
   }
 }
 

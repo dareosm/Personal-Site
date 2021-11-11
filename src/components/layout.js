@@ -39,6 +39,7 @@ const Layout = ({ children, location }) => {
         setNavRef={setNavRef}
         setDarkMode={setDarkMode}
         darkMode={darkMode}
+        location={location}
       />
       <RainCanvas
         location={location}

@@ -1,19 +1,26 @@
-import React, { useEffect, useRef, useState } from "react"
+import React, { useEffect, useRef, useState, useLayoutEffect } from "react"
 import { Link } from "gatsby"
 import cloudsBg from "../assets/cloud-bg.png"
 import cloudsFore from "../assets/cloud-fore.png"
 
-const Nav = ({ setNavRef, setDarkMode, darkMode }) => {
+const Nav = ({ setNavRef, setDarkMode, darkMode, location }) => {
+  const [menuClosed, setMenuClosed] = useState(true)
   const navRef = useRef(null)
   // console.log(clouds);
   useEffect(() => {
     setNavRef(navRef)
   }, [navRef])
 
+  useLayoutEffect(() => {
+    if (!menuClosed) {
+      setMenuClosed(true)
+    }
+  }, [location])
+
   return (
-    <nav ref={navRef}>
+    <nav ref={navRef} className={`${menuClosed ? "" : "openMenu"}`}>
       <div
-        className={`${darkMode ? "dark-theme-nav" : "light-theme-nav"} nav-bg`}
+        className={`${darkMode ? "dark-theme-nav" : "light-theme-nav"} nav-bg `}
         style={{ backgroundColor: `${darkMode ? "#808080" : "#F3F3F3"}` }}
       >
         <div className="link-container">
@@ -49,6 +56,15 @@ const Nav = ({ setNavRef, setDarkMode, darkMode }) => {
           >
             Toggle
           </button>
+        </div>
+        <div className={`menu-toggle ${menuClosed ? "" : "open"}`}>
+          <h1
+            onClick={() => {
+              menuClosed ? setMenuClosed(false) : setMenuClosed(true)
+            }}
+          >
+            {`>`}
+          </h1>
         </div>
       </div>
       <div className="clouds-container">

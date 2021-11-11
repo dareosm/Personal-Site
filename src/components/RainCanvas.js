@@ -169,9 +169,12 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
   const increaseRain = () => {
     let particleNum = rainParticleNum
     let tempRainArray = particleArray
+    let particleLimit
+    window.innerWidth < 800 ? (particleLimit = 60) : (particleLimit = 150)
     clearInterval(rainDecreaseInterval)
     const increaseInterval = setInterval(() => {
-      if (particleNum >= 150) {
+      console.log(particleLimit)
+      if (particleNum >= particleLimit) {
         clearInterval(increaseInterval)
       }
       // setRainParticleNum(particleNum + 1)
@@ -247,6 +250,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
 
       // return item
     })
+
     // console.log(mouseParticleArray)
     // mouseParticleArray = mouseStateParticleArray.map(item => {
     //   item.buttonState = buttonState
@@ -337,10 +341,12 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
       width: window.innerWidth,
       height: pageRef.current.clientHeight,
     }))
+
     reinitParticles()
+
     // console.log(textPixelArray.length);
     // initRainCanvas();
-  }, 200)
+  }, 500)
 
   const filterMouseArray = array => {
     return array.filter(item => item.size != 0)
@@ -479,7 +485,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
       // console.log(rainParticleArray.length);
       // animate();
     }
-  }, [particleArray])
+  }, [particleArray, canvasRain])
 
   useLayoutEffect(() => {
     if (loaded) {

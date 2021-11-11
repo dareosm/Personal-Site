@@ -65,9 +65,15 @@ $color_bg: #333;
       color: $color_text-hover-light;
     }
   }
+  h1 {
+    color: $color_header-text-light;
+  }
 }
 .dark-theme-nav {
   button {
+    color: $color_header-text-dark;
+  }
+  h1 {
     color: $color_header-text-dark;
   }
 }
