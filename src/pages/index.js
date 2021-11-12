@@ -22,11 +22,13 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
   const data = useStaticQuery(graphql`
     query HomeQuery {
       strapiHomepage {
+        hero_headline
+        hero_subheadline
         body
         hero {
           localFile {
             childImageSharp {
-              gatsbyImageData(width: 1100, placeholder: BLURRED)
+              gatsbyImageData(sizes: "", placeholder: BLURRED)
             }
           }
         }
@@ -267,7 +269,7 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
         <div className="hero">
           <div className="hero-text">
             <h1>Dareos Meyer</h1>
-            <h2>Programmer Designer Writer</h2>
+            <h3>Programmer, Designer, Writer</h3>
           </div>
           <GatsbyImage className={heroImage} image={heroImage} alt="" />
 

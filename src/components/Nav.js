@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useLayoutEffect } from "react"
 import { Link } from "gatsby"
 import cloudsBg from "../assets/cloud-bg.png"
 import cloudsFore from "../assets/cloud-fore.png"
+import { Icon } from "@iconify/react"
 
 const Nav = ({ setNavRef, setDarkMode, darkMode, location }) => {
   const [menuClosed, setMenuClosed] = useState(true)
@@ -47,24 +48,26 @@ const Nav = ({ setNavRef, setDarkMode, darkMode, location }) => {
               </Link>
             </li>
           </ul>
-
-          <button
-            className="toggle-button"
+          <div
+            className="toggle-theme-button"
             onClick={() => {
               darkMode ? setDarkMode(false) : setDarkMode(true)
             }}
           >
-            Toggle
-          </button>
+            <Icon icon={darkMode ? "bi:sun" : "bi:cloud-rain"} width="35" />
+          </div>
         </div>
         <div className={`menu-toggle ${menuClosed ? "" : "open"}`}>
-          <h1
+          <div
+            class={`btn ${menuClosed ? "not-active" : "active"}`}
             onClick={() => {
               menuClosed ? setMenuClosed(false) : setMenuClosed(true)
             }}
           >
-            {`>`}
-          </h1>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
         </div>
       </div>
       <div className="clouds-container">

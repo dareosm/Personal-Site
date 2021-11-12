@@ -8,12 +8,11 @@
     &:hover {
       cursor: pointer;
     }
-    &:hover > .icon {
-      filter: invert(0.3);
-    }
+    // &:hover > .icon {
+    //   filter: invert(0.3);
+    // }
     .icon {
-      max-width: 45px;
-      // filter: invert(1);
+      // color: $color_main-text-dark;
       margin-right: 10px;
     }
     h3 {

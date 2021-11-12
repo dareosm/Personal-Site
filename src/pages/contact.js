@@ -6,7 +6,7 @@ import React from "react"
 // import gitlab from "../assets/gitlab.png"
 import { Link, useStaticQuery, graphql } from "gatsby"
 import Seo from "../components/seo"
-import { GatsbyImage, getImage } from "gatsby-plugin-image"
+import { Icon } from "@iconify/react"
 
 const Contact = () => {
   const data = useStaticQuery(graphql`
@@ -16,13 +16,7 @@ const Contact = () => {
         socials {
           title
           url
-          logo {
-            localFile {
-              childImageSharp {
-                gatsbyImageData(width: 200)
-              }
-            }
-          }
+          iconify_icon
         }
       }
     }
@@ -42,11 +36,14 @@ const Contact = () => {
             <div className="icon"></div>
             <ul className="social-links">
               {data.strapiContact.socials.map((item, index) => {
-                const image = getImage(item.logo.localFile)
                 return (
                   <a href={item.url} key={index}>
                     <li>
-                      <GatsbyImage className="icon" image={image} alt="" />
+                      <Icon
+                        className="icon"
+                        icon={item.iconify_icon}
+                        width="45"
+                      />
                       <h3>{item.title}</h3>
                     </li>
                   </a>

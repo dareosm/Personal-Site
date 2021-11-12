@@ -8,7 +8,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
   const [ctx, setCtx] = useState(null)
   const [loaded, setLoaded] = useState(false)
   const [particleArray, setParticleArray] = useState([])
-  const [rainParticleNum, setRainParticleNum] = useState(1)
+  const [rainParticleNum, setRainParticleNum] = useState(0)
   const [rainIncreaseInterval, setRainIncreaseInterval] = useState(null)
   const [rainDecreaseInterval, setRainDecreaseInterval] = useState(null)
   const [animationFrame, setAnimationFrame] = useState(null)
@@ -370,8 +370,17 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     mouse.y = undefined
   }
 
+  const isDesktop = () => {
+    console.log(window.innerWidth)
+    if (window.innerWidth <= 768) {
+      return false
+    } else if (window.innerWidth > 768) {
+      return true
+    }
+  }
+
   useLayoutEffect(() => {
-    if (ctx) {
+    if (isDesktop() && ctx) {
       if (darkMode) {
         increaseRain()
         createMouseParticles()
@@ -382,7 +391,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
   }, [ctx, darkMode])
 
   useLayoutEffect(() => {
-    if (ctx) {
+    if (isDesktop() && ctx) {
       if (navRef && darkMode) {
         createMouseParticles()
       }

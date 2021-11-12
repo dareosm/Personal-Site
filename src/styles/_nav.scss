@@ -1,4 +1,4 @@
-$blur: 40px;
+@import "./menu-animation";
 nav {
   filter: drop-shadow(10px 6px 12px rgba(0, 0, 0, 0.5));
   // background-color: gray;
@@ -56,12 +56,15 @@ nav {
     width: fit-content;
   }
 
-  .toggle-button {
+  .toggle-theme-button {
     transition: color 500ms ease;
     // float: right;
     position: absolute;
     top: 0;
     right: 0;
+    width: 40px;
+    padding: 12px 20px;
+    cursor: pointer;
   }
 
   button {
@@ -86,24 +89,14 @@ nav {
 }
 .menu-toggle {
   position: absolute;
-  right: 20px;
+  right: 0px;
   width: fit-content;
   visibility: hidden;
   animation: move-nav 1s infinite ease;
   cursor: pointer;
-  h1 {
-    font-size: 40px;
-    transform: rotateZ(90deg);
-    transition: transform 500ms ease;
-  }
-  z-index: 1;
-}
+  // margin-top: 5px;
 
-.menu-toggle.open {
-  h1 {
-    transform: rotateZ(-90deg);
-    transition: transform 500ms ease;
-  }
+  z-index: 1;
 }
 
 @media only screen and (max-width: 900px) {
@@ -111,10 +104,10 @@ nav {
     visibility: visible;
   }
   nav {
-    transform: translateY(-360px);
+    transform: translateY(-370px);
     transition: transform 500ms ease;
     .nav-bg {
-      height: 400px;
+      height: 410px;
     }
   }
   .link-container {
@@ -124,12 +117,14 @@ nav {
     text-align: center;
     .links {
       flex-direction: column;
+      min-height: 310px;
       li {
         padding: 9px 0;
       }
     }
-    .toggle-button {
+    .toggle-theme-button {
       position: relative;
+      margin: 0 auto;
     }
   }
 

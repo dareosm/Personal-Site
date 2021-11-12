@@ -24,9 +24,12 @@ $color_bg: #333;
     &:hover {
       color: $color_text-hover-dark;
     }
+    &:hover > .icon {
+      color: $color_text-hover-dark;
+    }
   }
   .icon {
-    filter: invert(0.8);
+    color: $color_main-text-dark;
   }
   animation: toDark 500ms ease forwards;
 }
@@ -51,9 +54,12 @@ $color_bg: #333;
     &:hover {
       color: $color_text-hover-light;
     }
+    &:hover > .icon {
+      color: $color_text-hover-light;
+    }
   }
   .icon {
-    filter: invert(0.2);
+    color: $color_main-text-light;
   }
   animation: toLight 500ms ease forwards;
 }
@@ -68,14 +74,28 @@ $color_bg: #333;
   h1 {
     color: $color_header-text-light;
   }
+  .toggle-theme-button {
+    color: $color_header-text-light;
+  }
+  .menu-toggle {
+    span {
+      background-color: $color_main-text-light;
+    }
+  }
 }
 .dark-theme-nav {
+  color: $color_header-text-dark;
   button {
     color: $color_header-text-dark;
   }
-  h1 {
-    color: $color_header-text-dark;
+  .menu-toggle {
+    span {
+      background-color: $color_header-text-dark;
+    }
   }
+  // h1 {
+  //   color: $color_header-text-dark;
+  // }
 }
 
 .light-theme-bg {
