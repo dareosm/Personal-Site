@@ -9,13 +9,50 @@
     // color: $color_main-text;
     p {
       margin: 20px 0;
-      font-size: 16px;
+      // font-size: 16px;
       line-height: 30px;
     }
   }
   .image {
     img {
       border-radius: 20px;
+    }
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  .project-container {
+    background-color: #333;
+    border: solid 2px #ccc;
+    display: flex;
+    flex-direction: column-reverse;
+    max-width: 400px;
+    margin: 50px auto;
+    align-items: center;
+    justify-content: space-between;
+    height: 430px;
+    // padding: 10px;
+    position: relative;
+    .text {
+      // height: 350px;
+      text-align: center;
+      width: auto;
+      position: relative;
+      // color: $color_main-text;
+      p {
+        margin: 20px 0;
+        font-size: 16px;
+        line-height: 30px;
+      }
+    }
+    .image {
+      position: absolute;
+      top: -100px;
+
+      img {
+        border-radius: 20px;
+        min-width: 450px;
+      }
     }
   }
 }
