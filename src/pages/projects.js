@@ -41,7 +41,7 @@ export const query = graphql`
         cover {
           localFile {
             childImageSharp {
-              gatsbyImageData(width: 600, placeholder: BLURRED)
+              gatsbyImageData(sizes: "", placeholder: BLURRED)
             }
           }
         }

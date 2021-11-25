@@ -114,6 +114,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     draw() {
       ctx.fillStyle = "blue"
       ctx.beginPath()
+
       ctx.fillRect(this.x, this.y, this.size, this.size)
       // ctx.fill();
     }
