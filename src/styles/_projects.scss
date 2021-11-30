@@ -14,8 +14,9 @@
     }
   }
   .image {
+    max-width: 450px;
     img {
-      border-radius: 20px;
+      // border-radius: 0px;
     }
   }
 }
@@ -26,15 +27,16 @@
     border: solid 2px #ccc;
     display: flex;
     flex-direction: column-reverse;
-    max-width: 377px;
-    margin: 110px auto;
+    max-width: 350px;
+    margin: 0 auto 30px auto;
     align-items: center;
     justify-content: space-between;
-    height: 480px;
+    // height: 480px;
     padding-bottom: 20px;
     position: relative;
     .text {
       // height: 350px;
+      margin-top: 10px;
       text-align: center;
       width: auto;
       position: relative;
@@ -48,10 +50,11 @@
     .image {
       // position: absolute;
       // top: -80px;
-
+      width: 340px;
+      // height: auto;
+      mask-size: 300px auto;
       img {
-        border-radius: 20px;
-        max-width: 450px;
+        // border-radius: 20px;
         // min-width: 450px;
       }
     }

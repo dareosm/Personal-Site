@@ -19,7 +19,7 @@ const projectTemplate = ({ data }) => {
           </div>
         </header>
         <main className="lower-content">
-          <Carousel showArrows={true} showThumbs={false} width="1000px">
+          <Carousel showArrows={true} showThumbs={false}>
             {projectData.images.map((image, index) => {
               const sliderImage = getImage(image.localFile)
               return (
@@ -34,7 +34,7 @@ const projectTemplate = ({ data }) => {
               <div className="designed">
                 <h3>Designed Using</h3>
                 <div className="logo-wrapper">
-                  {projectData.designed_using.map((logo, index) => {
+                  {/* {projectData.designed_using.map((logo, index) => {
                     const image = getImage(logo.localFile)
                     return (
                       <GatsbyImage
@@ -44,13 +44,13 @@ const projectTemplate = ({ data }) => {
                         className="icon"
                       />
                     )
-                  })}
+                  })} */}
                 </div>
               </div>
               <div className="built">
                 <h3>Built Using</h3>
                 <div className="logo-wrapper">
-                  {projectData.built_using.map((logo, index) => {
+                  {/* {projectData.built_using.map((logo, index) => {
                     const image = getImage(logo.localFile)
                     return (
                       <GatsbyImage
@@ -60,7 +60,7 @@ const projectTemplate = ({ data }) => {
                         className="icon"
                       />
                     )
-                  })}
+                  })} */}
                 </div>
               </div>
             </aside>
@@ -92,33 +92,18 @@ export const query = graphql`
       slug
       exerpt
       description
+
       cover {
         localFile {
           childImageSharp {
-            gatsbyImageData(width: 400, placeholder: BLURRED)
+            gatsbyImageData(sizes: "", placeholder: BLURRED)
           }
         }
-      }
-      designed_using {
-        localFile {
-          childImageSharp {
-            gatsbyImageData(width: 100, placeholder: BLURRED)
-          }
-        }
-        caption
-      }
-      built_using {
-        localFile {
-          childImageSharp {
-            gatsbyImageData(width: 100, placeholder: BLURRED)
-          }
-        }
-        caption
       }
       images {
         localFile {
           childImageSharp {
-            gatsbyImageData(placeholder: BLURRED)
+            gatsbyImageData(sizes: "", placeholder: BLURRED)
           }
         }
       }
@@ -127,7 +112,7 @@ export const query = graphql`
         image {
           localFile {
             childImageSharp {
-              gatsbyImageData(placeholder: BLURRED)
+              gatsbyImageData(sizes: "", placeholder: BLURRED)
             }
           }
         }
