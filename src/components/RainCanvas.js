@@ -512,9 +512,13 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     <canvas
       ref={rainCanvasRef}
       style={{ position: "absolute" }}
-      width={window.innerWidth}
+      width={typeof window !== "undefined" ? window.innerWidth : 1000}
       height={
-        pageRef.current ? pageRef.current.clientHeight : window.innerHeight
+        typeof window !== "undefined"
+          ? pageRef.current
+            ? pageRef.current.clientHeight
+            : window.innerHeight
+          : 1000
       }
     ></canvas>
   )

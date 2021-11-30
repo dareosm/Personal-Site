@@ -20,7 +20,7 @@ const projectTemplate = ({ data }) => {
           </div>
         </header>
         <main className="lower-content">
-          <Carousel showArrows={true} showThumbs={false}>
+          <Carousel showArrows="true" showThumbs="false">
             {projectData.images.map((image, index) => {
               const sliderImage = getImage(image.localFile)
               return (
@@ -33,7 +33,7 @@ const projectTemplate = ({ data }) => {
           <div className="divided-content">
             <aside className="quickfacts">
               <div className="designed">
-                <h3>Designed Using</h3>
+                <h3>Designed with</h3>
                 <div className="logo-wrapper">
                   {projectData.design_tools.map((tool, index) => {
                     return <ToolsComponent data={tool} key={index} />
@@ -41,7 +41,7 @@ const projectTemplate = ({ data }) => {
                 </div>
               </div>
               <div className="built">
-                <h3>Built Using</h3>
+                <h3>Built with</h3>
                 <div className="logo-wrapper">
                   {projectData.build_tools.map((tool, index) => {
                     return <ToolsComponent data={tool} key={index} />
@@ -91,6 +91,7 @@ export const query = graphql`
             gatsbyImageData(sizes: "", placeholder: BLURRED)
           }
         }
+        alternativeText
       }
       images {
         localFile {
@@ -98,6 +99,7 @@ export const query = graphql`
             gatsbyImageData(sizes: "", placeholder: BLURRED)
           }
         }
+        alternativeText
       }
       description_component {
         description
@@ -107,6 +109,7 @@ export const query = graphql`
               gatsbyImageData(sizes: "", placeholder: BLURRED)
             }
           }
+          alternativeText
         }
         image_cards
         image_carousel

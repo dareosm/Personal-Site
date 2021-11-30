@@ -4,7 +4,7 @@ import Layout from "../components/layout"
 import Seo from "../components/seo"
 
 const NotFoundPage = () => (
-  <Layout>
+  <>
     <Seo title="404: Not found" />
     <div className="page-content">
       <header className="upper-content">
@@ -18,7 +18,7 @@ const NotFoundPage = () => (
         </div>
       </main>
     </div>
-  </Layout>
+  </>
 )
 
 export default NotFoundPage

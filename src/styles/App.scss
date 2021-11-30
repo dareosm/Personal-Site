@@ -203,4 +203,45 @@ footer {
       }
     }
   }
+  .post-template {
+    // .upper-content {
+    //   .header-content {
+    //   }
+    //   margin-bottom: 0;
+    // }
+
+    .lower-content {
+      .written-content {
+        line-height: 25px;
+      }
+      .quickfacts {
+        display: flex;
+        justify-content: space-evenly;
+        float: none;
+        margin: 0;
+        line-height: 25px;
+        svg {
+          width: 40px;
+        }
+        .designed,
+        .built {
+          // width: 200px;
+          margin-bottom: 0px;
+        }
+        // margin: 20px;
+        // .designed,
+        // .built {
+        //   margin-bottom: 40px;
+        // }
+        .logo-wrapper {
+          margin: 5px auto 0 auto;
+          // img {
+          //   padding: 5px;
+          //   width: 50px;
+          //   height: auto;
+          // }
+        }
+      }
+    }
+  }
 }

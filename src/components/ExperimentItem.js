@@ -13,7 +13,7 @@ const ExperimentItem = ({ data }) => {
       }}
     >
       <GatsbyImage image={getImage(data.cover.localFile)} alt="" />
-      <img src={data.video_link} alt={data.cover.alternativeText} load></img>
+      <img src={data.video_link} alt={data.cover.alternativeText}></img>
 
       <a href={data.project_link}>
         <div className="title-container">

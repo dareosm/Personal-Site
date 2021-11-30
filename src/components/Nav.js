@@ -59,7 +59,7 @@ const Nav = ({ setNavRef, setDarkMode, darkMode, location }) => {
         </div>
         <div className={`menu-toggle ${menuClosed ? "" : "open"}`}>
           <div
-            class={`btn ${menuClosed ? "not-active" : "active"}`}
+            className={`btn ${menuClosed ? "not-active" : "active"}`}
             onClick={() => {
               menuClosed ? setMenuClosed(false) : setMenuClosed(true)
             }}
