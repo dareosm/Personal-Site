@@ -11,6 +11,7 @@
 @import "./contact";
 @import "./projectPage";
 @import "./experimentPage";
+@import "./toolsComponent";
 
 html {
   min-height: 100%;
@@ -113,11 +114,12 @@ h5 {
     .quickfacts {
       float: right;
       margin: 20px;
-      .designed {
-        margin-bottom: 30px;
+      .designed,
+      .built {
+        margin-bottom: 40px;
       }
       .logo-wrapper {
-        margin: 10px auto;
+        margin: 20px auto 0 auto;
         img {
           padding: 5px;
           width: 50px;

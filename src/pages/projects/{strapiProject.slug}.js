@@ -6,6 +6,7 @@ import "react-responsive-carousel/lib/styles/carousel.min.css"
 import { Carousel } from "react-responsive-carousel"
 import ReactMarkdown from "react-markdown"
 import DescriptionComponent from "../../components/DescriptionComponent"
+import ToolsComponent from "../../components/ToolsComponent"
 
 const projectTemplate = ({ data }) => {
   const projectData = data.strapiProject
@@ -34,33 +35,17 @@ const projectTemplate = ({ data }) => {
               <div className="designed">
                 <h3>Designed Using</h3>
                 <div className="logo-wrapper">
-                  {/* {projectData.designed_using.map((logo, index) => {
-                    const image = getImage(logo.localFile)
-                    return (
-                      <GatsbyImage
-                        image={image}
-                        alt={logo.caption}
-                        key={index}
-                        className="icon"
-                      />
-                    )
-                  })} */}
+                  {projectData.design_tools.map((tool, index) => {
+                    return <ToolsComponent data={tool} key={index} />
+                  })}
                 </div>
               </div>
               <div className="built">
                 <h3>Built Using</h3>
                 <div className="logo-wrapper">
-                  {/* {projectData.built_using.map((logo, index) => {
-                    const image = getImage(logo.localFile)
-                    return (
-                      <GatsbyImage
-                        image={image}
-                        alt={logo.caption}
-                        key={index}
-                        className="icon"
-                      />
-                    )
-                  })} */}
+                  {projectData.build_tools.map((tool, index) => {
+                    return <ToolsComponent data={tool} key={index} />
+                  })}
                 </div>
               </div>
             </aside>
@@ -92,7 +77,14 @@ export const query = graphql`
       slug
       exerpt
       description
-
+      design_tools {
+        iconify_icon
+        title
+      }
+      build_tools {
+        iconify_icon
+        title
+      }
       cover {
         localFile {
           childImageSharp {
