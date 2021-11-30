@@ -330,7 +330,10 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
   }
 
   const isHomepage = () => {
-    return location.pathname === "/"
+    if (location) {
+      return location.pathname === "/"
+    }
+
     // return true;
   }
 

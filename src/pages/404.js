@@ -12,9 +12,12 @@ const NotFoundPage = () => (
           <h1>404: Not Found</h1>
         </div>
       </header>
+      <main className="lower-content">
+        <div className="not-found">
+          <h4>That page doesn&#39;t exist...</h4>
+        </div>
+      </main>
     </div>
-
-    <p>You just hit a route that doesn&#39;t exist... the sadness.</p>
   </Layout>
 )
 

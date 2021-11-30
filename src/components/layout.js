@@ -50,7 +50,7 @@ const Layout = ({ children, location }) => {
         darkMode={darkMode}
       />
       <main>{childrenWithProps}</main>
-      {location.pathname === "/contact" ? "" : <Footer />}
+      {location && location.pathname === "/contact" ? "" : <Footer />}
     </div>
   )
 }

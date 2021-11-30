@@ -78,7 +78,8 @@ button {
   font-family: "Press-Start-2P";
 }
 
-p {
+p,
+::after {
   font-family: "Lato";
   max-width: 1000px;
   line-height: 40px;
@@ -152,6 +153,9 @@ h5 {
   max-width: 1000px;
   margin: 0 auto;
   // color: $color_main-text;
+  .not-found {
+    text-align: center;
+  }
 }
 
 footer {
