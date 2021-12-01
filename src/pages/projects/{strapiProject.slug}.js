@@ -3,13 +3,13 @@ import Seo from "../../components/seo"
 import { graphql } from "gatsby"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
 import "react-responsive-carousel/lib/styles/carousel.min.css"
-import { Carousel } from "react-responsive-carousel"
 import ReactMarkdown from "react-markdown"
 import DescriptionComponent from "../../components/DescriptionComponent"
 import ToolsComponent from "../../components/ToolsComponent"
 
 const projectTemplate = ({ data }) => {
   const projectData = data.strapiProject
+  const coverImage = getImage(projectData.cover.localFile)
   return (
     <>
       <Seo title={projectData.slug} />
@@ -20,16 +20,10 @@ const projectTemplate = ({ data }) => {
           </div>
         </header>
         <main className="lower-content">
-          <Carousel showArrows="true" showThumbs="false">
-            {projectData.images.map((image, index) => {
-              const sliderImage = getImage(image.localFile)
-              return (
-                <div key={index}>
-                  <GatsbyImage image={sliderImage} alt="" />
-                </div>
-              )
-            })}
-          </Carousel>
+          <GatsbyImage
+            image={coverImage}
+            alt={projectData.cover.alternativeText}
+          />
           <div className="divided-content">
             <aside className="quickfacts">
               <div className="designed">
@@ -112,7 +106,6 @@ export const query = graphql`
           alternativeText
         }
         image_cards
-        image_carousel
         image_floated
       }
     }
