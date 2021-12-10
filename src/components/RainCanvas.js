@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef, useState, useEffect } from "react"
+import { isDesktop } from "react-device-detect"
 import { useDebouncedCallback } from "use-debounce"
 
 const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
@@ -174,7 +175,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     window.innerWidth < 800 ? (particleLimit = 60) : (particleLimit = 150)
     clearInterval(rainDecreaseInterval)
     const increaseInterval = setInterval(() => {
-      console.log(particleLimit)
+      // console.log(particleLimit)
       if (particleNum >= particleLimit) {
         clearInterval(increaseInterval)
       }
@@ -230,7 +231,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
 
   const scrollAdjustButtonSize = () => {
     if (buttonSize) {
-      console.log(window.scrollY)
+      // console.log(window.scrollY)
       buttonSize.y = buttonSize.y + window.scrollY
     }
   }
@@ -374,17 +375,18 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     mouse.y = undefined
   }
 
-  const isDesktop = () => {
-    console.log(window.innerWidth)
-    if (window.innerWidth <= 768) {
-      return false
-    } else if (window.innerWidth > 768) {
-      return true
-    }
-  }
+  // const isDesktop = () => {
+  //   console.log(window.innerWidth)
+  //   if (window.innerWidth <= 768) {
+  //     return false
+  //   } else if (window.innerWidth > 768) {
+  //     return true
+  //   }
+  // }
 
   useLayoutEffect(() => {
-    if (isDesktop() && ctx) {
+    // console.log("isDesktop", isDesktop)
+    if (isDesktop && ctx) {
       if (darkMode) {
         increaseRain()
         createMouseParticles()
@@ -395,7 +397,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
   }, [ctx, darkMode])
 
   useLayoutEffect(() => {
-    if (isDesktop() && ctx) {
+    if (isDesktop && ctx) {
       if (navRef && darkMode) {
         createMouseParticles()
       }
@@ -511,7 +513,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
   return (
     <canvas
       ref={rainCanvasRef}
-      style={{ position: "absolute" }}
+      style={{ position: "absolute", zIndex: "1" }}
       width={typeof window !== "undefined" ? window.innerWidth : 1000}
       height={
         typeof window !== "undefined"

@@ -11,22 +11,21 @@ nav {
   height: 120px;
   // background-color: #262728;
   // mask-repeat: repeat-x;
-  .clouds {
+  // -webkit-transform: translate3d(0, 0, 0);
+  // width: 103%;
+  overflow: hidden;
+
+  .clouds-bg {
+    height: 173px;
     background-repeat: repeat-x;
     background-size: 1300px;
     transition: filter 500ms ease;
-  }
-  .clouds-fore {
-    height: 134px;
     animation: move 1s infinite ease;
-    z-index: 1;
-  }
-  .clouds-bg {
-    height: 173px;
-    position: relative;
-    top: -113%;
-    animation: move 1s infinite ease;
-    z-index: -1;
+    width: 102%;
+    // position: relative;
+    // // top: -113%;
+    // animation: move 1s infinite ease;
+    // z-index: -1;
   }
 }
 
@@ -133,29 +132,40 @@ nav {
   }
 }
 
+// @keyframes move {
+//   0% {
+//     // -webkit-mask-position: 100%;
+//     mask-position: 5px -10px;
+//   }
+//   50% {
+//     // -webkit-mask-position: 100%;
+//     mask-position: 0 0;
+//   }
+//   100% {
+//     // -webkit-mask-position: 100%;
+//     mask-position: 5px -10px;
+//   }
+// }
+// @keyframes move {
+//   0% {
+//     background-position: -5px -2px;
+//   }
+//   50% {
+//     background-position: 0 0;
+//   }
+//   100% {
+//     background-position: -5px -2px;
+//   }
+// }
 @keyframes move {
   0% {
-    -webkit-mask-position: 100%;
-    mask-position: 5px -2px;
+    transform: translate(-5px, -2px);
   }
   50% {
-    -webkit-mask-position: 100%;
-    mask-position: 0 0;
+    transform: translate(0, 0);
   }
   100% {
-    -webkit-mask-position: 100%;
-    mask-position: 5px -2px;
-  }
-}
-@keyframes move {
-  0% {
-    background-position: -5px -2px;
-  }
-  50% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: -5px -2px;
+    transform: translate(-5px, -2px);
   }
 }
 @keyframes move-nav {

@@ -72,19 +72,11 @@ const Nav = ({ setNavRef, setDarkMode, darkMode, location }) => {
       </div>
       <div className="clouds-container">
         <div
-          className="clouds-fore clouds"
-          style={{
-            backgroundImage: `url(${cloudsFore})`,
-            filter: `${darkMode ? "none" : "contrast(50%) brightness(190%)"}`,
-            // maskImage: `url(${cloudsFore})`,
-            // WebkitMaskImage: `url(${cloudsFore})`,
-          }}
-        ></div>
-        <div
-          className="clouds-bg clouds"
+          className="clouds-bg"
           style={{
             backgroundImage: `url(${cloudsBg})`,
-            filter: `${darkMode ? "none" : "invert(0.7)"}`,
+            // filter: `${darkMode ? "none" : "invert(0.7)"}`,
+            filter: `${darkMode ? "none" : "contrast(50%) brightness(190%)"}`,
             // maskImage: `url(${cloudsBg})`,
             // WebkitMaskImage: `url(${cloudsBg})`,
           }}

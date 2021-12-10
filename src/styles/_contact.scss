@@ -1,24 +1,27 @@
-.social-links {
-  list-style-type: none;
-  width: fit-content;
-  li {
-    display: flex;
-    align-items: center;
-    max-width: fit-content;
-    &:hover {
-      cursor: pointer;
+.contact-container {
+  padding-bottom: 10px;
+  .social-links {
+    list-style-type: none;
+    width: fit-content;
+    li {
+      display: flex;
+      align-items: center;
+      max-width: fit-content;
+      &:hover {
+        cursor: pointer;
+      }
+      // &:hover > .icon {
+      //   filter: invert(0.3);
+      // }
+      .icon {
+        // color: $color_main-text-dark;
+        margin-right: 10px;
+      }
+      h3 {
+        display: inline-block;
+        margin: auto 0;
+      }
+      margin: 20px 0;
     }
-    // &:hover > .icon {
-    //   filter: invert(0.3);
-    // }
-    .icon {
-      // color: $color_main-text-dark;
-      margin-right: 10px;
-    }
-    h3 {
-      display: inline-block;
-      margin: auto 0;
-    }
-    margin: 20px 0;
   }
 }

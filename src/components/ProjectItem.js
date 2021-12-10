@@ -18,8 +18,8 @@ const ProjectItem = ({ data }) => {
         style={{
           maskImage: `url(${pixelFrame})`,
           WebkitMaskImage: `url(${pixelFrame})`,
-          maskRepeat: "no-repeat",
-          maskPosition: "center",
+          WebkitMaskRepeat: "no-repeat",
+          WebkitMaskPosition: "center",
         }}
       >
         <GatsbyImage
