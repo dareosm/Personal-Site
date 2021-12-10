@@ -27,7 +27,6 @@ const Layout = ({ children, location }) => {
       // location: location,
     })
   )
-
   return (
     <div
       className={`${
@@ -50,7 +49,11 @@ const Layout = ({ children, location }) => {
         darkMode={darkMode}
       />
       <main>{childrenWithProps}</main>
-      {location && location.pathname === "/contact" ? "" : <Footer />}
+      {location && location.pathname.replace(/\/+$/, "") !== "/contact" ? (
+        <Footer />
+      ) : (
+        ""
+      )}
     </div>
   )
 }

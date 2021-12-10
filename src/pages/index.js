@@ -36,6 +36,7 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
             caption
           }
           video_link
+          has_gif
         }
       }
       strapiHomepage {
@@ -97,7 +98,7 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
   }, [location])
 
   return (
-    <>
+    <div className="home-content">
       <Seo title="home" />
       <div className="buttonWrapper">
         <div className="buttonContainer">
@@ -170,7 +171,7 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
           <ReactMarkdown children={writtenContent} />
         </main>
       </div>
-    </>
+    </div>
   )
 }
 

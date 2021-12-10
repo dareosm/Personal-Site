@@ -48,6 +48,12 @@ ul {
   transition: background-color 500ms ease;
   z-index: 0;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
 }
 
 body {
@@ -110,6 +116,7 @@ h4,
 h5 {
   // transition: color 500ms ease;
 }
+
 .post-template {
   .upper-content {
     .header-content {
@@ -173,10 +180,11 @@ h5 {
 footer {
   // color: $color_main-text;
   padding: 20px 0;
-  padding-top: 60px;
+  // padding-top: 60px;
   width: 100%;
   position: relative;
   z-index: 1;
+  flex-shrink: 0;
   ul {
     text-align: center;
     li {

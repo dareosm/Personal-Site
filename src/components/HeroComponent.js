@@ -12,7 +12,7 @@ const HeroComponent = ({ data }) => {
     }
     return 1
   }
-  // console.log(data)
+  console.log(data.video_link)
   return (
     <div
       className="hero-component-container"
@@ -21,8 +21,11 @@ const HeroComponent = ({ data }) => {
         gridRowEnd: `span ${getImageSize(imageData.height)}`,
       }}
     >
-      <GatsbyImage image={imageData} alt="" />
-      {data.video_link && <img src={data.video_link} alt="" />}
+      {data.has_gif ? (
+        <img src={data.video_link} alt="" />
+      ) : (
+        <GatsbyImage image={imageData} alt="" />
+      )}
     </div>
   )
 }
