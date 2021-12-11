@@ -19,8 +19,12 @@
         justify-content: space-evenly;
         margin: 30px 0;
         text-align: center;
+        flex-wrap: wrap;
         .image-card {
           width: 300px;
+          img {
+            width: 220px;
+          }
         }
       }
       .image-floated {

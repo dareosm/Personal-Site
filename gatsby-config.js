@@ -33,7 +33,16 @@ module.exports = {
       },
     },
     `gatsby-transformer-sharp`,
-    `gatsby-plugin-sharp`,
+    {
+      resolve: `gatsby-plugin-sharp`,
+      options: {
+        defaults: {
+          breakpoints: [450, 800, 1200],
+          placeholder: `blurred`,
+          width: 1200,
+        },
+      },
+    },
     {
       resolve: `gatsby-plugin-manifest`,
       options: {

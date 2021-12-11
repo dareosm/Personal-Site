@@ -87,7 +87,7 @@ export const query = graphql`
       cover {
         localFile {
           childImageSharp {
-            gatsbyImageData(sizes: "", placeholder: BLURRED)
+            gatsbyImageData
           }
         }
         alternativeText
@@ -95,7 +95,7 @@ export const query = graphql`
       images {
         localFile {
           childImageSharp {
-            gatsbyImageData(sizes: "", placeholder: BLURRED)
+            gatsbyImageData
           }
         }
         alternativeText
@@ -106,7 +106,7 @@ export const query = graphql`
         image {
           localFile {
             childImageSharp {
-              gatsbyImageData(sizes: "", placeholder: BLURRED)
+              gatsbyImageData
             }
           }
           alternativeText

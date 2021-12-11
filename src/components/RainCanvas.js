@@ -36,7 +36,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
       this.x = x
       this.y = y
       this.size = Math.random() * 2 + 3
-      this.weight = Math.random() * 4 + 5
+      this.weight = Math.random() * 4 + 9
       this.directionX = 0.1
       this.onceThrough = false
       this.touched = false
@@ -50,21 +50,21 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     rebound() {
       if (this.y >= pageRef.current.clientHeight - this.size) {
         if (!this.onceThrough) this.onceThrough = true
-        this.weight = 0 + Math.random() * -0.8
+        this.weight = 0 + Math.random() * -1 - 1
         if (!this.touched) {
           let rebound = Math.random()
           // this.size -= 1;
 
           rebound <= 0.5
-            ? (this.directionX = 0 + Math.random() * -0.5)
-            : (this.directionX = 0 + Math.random() * 0.5)
+            ? (this.directionX = 0 + Math.random() * -0.5 - 0.6)
+            : (this.directionX = 0 + Math.random() * 0.5 + 0.6)
           this.touched = true
         }
       }
     }
     hasRebounded() {
       if (this.onceThrough) {
-        this.size -= 0.03
+        this.size -= 0.17
       }
     }
     respawn() {
@@ -73,7 +73,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
         this.size = Math.random() * 2 + 3
         this.y = 0 + this.size
         this.x = Math.random() * canvasRain.width - 20
-        this.weight = Math.random() * 4 + 5
+        this.weight = Math.random() * 4 + 9
         this.directionX = 0.1
         this.touched = false
         // this.buttonState = buttonState;
@@ -88,13 +88,13 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
         this.x <= this.buttonX + this.buttonWidth
       ) {
         if (!this.onceThrough) this.onceThrough = true
-        this.weight = 0 + Math.random() * -0.5 - 0.3
+        this.weight = 0 + Math.random() * -1 - 1
         if (!this.touched) {
           let rebound = Math.random()
           // this.size -= 1;
           rebound <= 0.5
-            ? (this.directionX = 0 + Math.random() * -0.5)
-            : (this.directionX = 0 + Math.random() * 0.5)
+            ? (this.directionX = 0 + Math.random() * -0.5 - 0.6)
+            : (this.directionX = 0 + Math.random() * 0.5 + 0.6)
           this.touched = true
           this.hasRebounded()
           this.respawn()
@@ -172,7 +172,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     let particleNum = rainParticleNum
     let tempRainArray = particleArray
     let particleLimit
-    window.innerWidth < 800 ? (particleLimit = 60) : (particleLimit = 150)
+    window.innerWidth < 800 ? (particleLimit = 40) : (particleLimit = 130)
     clearInterval(rainDecreaseInterval)
     const increaseInterval = setInterval(() => {
       // console.log(particleLimit)
@@ -386,7 +386,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
 
   useLayoutEffect(() => {
     // console.log("isDesktop", isDesktop)
-    if (isDesktop && ctx) {
+    if (ctx) {
       if (darkMode) {
         increaseRain()
         createMouseParticles()
@@ -397,7 +397,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
   }, [ctx, darkMode])
 
   useLayoutEffect(() => {
-    if (isDesktop && ctx) {
+    if (ctx) {
       if (navRef && darkMode) {
         createMouseParticles()
       }

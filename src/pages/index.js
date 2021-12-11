@@ -18,7 +18,7 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
           cover {
             localFile {
               childImageSharp {
-                gatsbyImageData(width: 450, placeholder: BLURRED)
+                gatsbyImageData(width: 450)
               }
             }
             caption
@@ -30,7 +30,7 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
           cover {
             localFile {
               childImageSharp {
-                gatsbyImageData(width: 250, placeholder: BLURRED)
+                gatsbyImageData(width: 250)
               }
             }
             caption
@@ -43,13 +43,6 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
         hero_headline
         hero_subheadline
         body
-        hero {
-          localFile {
-            childImageSharp {
-              gatsbyImageData(sizes: "", placeholder: BLURRED)
-            }
-          }
-        }
       }
     }
   `)

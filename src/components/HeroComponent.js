@@ -12,7 +12,6 @@ const HeroComponent = ({ data }) => {
     }
     return 1
   }
-  console.log(data.video_link)
   return (
     <div
       className="hero-component-container"
