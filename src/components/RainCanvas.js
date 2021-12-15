@@ -338,9 +338,18 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     // return true;
   }
 
+  const resizeCanvas = () => {
+    rainCanvasRef.current.width = window.innerWidth
+    if (pageRef.current) {
+      rainCanvasRef.current.height = pageRef.current.clientHeight
+      console.log(pageRef.current.clientHeight)
+    }
+  }
+
   const resizeHandler = useDebouncedCallback(() => {
     // canvasRain.width = window.innerWidth
     // canvasRain.height = pageRef.current.clientHeight
+    resizeCanvas()
     setCanvasRain(previousState => ({
       ...previousState,
       width: window.innerWidth,
@@ -439,6 +448,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     if (rainCanvasRef && !loaded) {
       const rainCanvas = rainCanvasRef.current
       // console.log(canvasRain);
+
       setCanvasRain(rainCanvas)
       setCtx(rainCanvas.getContext("2d"))
       // console.log(ctx);
@@ -509,19 +519,14 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
       reinitParticles()
     }
   }, [location, buttonSize])
+  useLayoutEffect(() => {
+    resizeCanvas()
+  }, [location])
 
   return (
     <canvas
       ref={rainCanvasRef}
       style={{ position: "absolute", zIndex: "1" }}
-      width={typeof window !== "undefined" ? window.innerWidth : 1000}
-      height={
-        typeof window !== "undefined"
-          ? pageRef.current
-            ? pageRef.current.clientHeight
-            : window.innerHeight
-          : 1000
-      }
     ></canvas>
   )
 }

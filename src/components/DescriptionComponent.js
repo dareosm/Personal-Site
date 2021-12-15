@@ -10,12 +10,11 @@ const descriptionComponent = ({ data }) => {
           <div className="image-cards">
             {component.image.map((image, index) => {
               return (
-                <div className="image-card">
+                <div className="image-card" key={index}>
                   <GatsbyImage
                     image={getImage(image.localFile)}
                     alt={image.alternativeText}
                     className="description-image"
-                    key={index}
                   />
                   <p>{image.caption}</p>
                 </div>
