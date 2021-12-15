@@ -225,7 +225,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
       // setParticleArray([])
       // reinitParticles()
       // console.log(rainParticleArray.at(-1))
-    }, 25)
+    }, 100)
     setRainDecreaseInterval(decreaseInterval)
   }
 
