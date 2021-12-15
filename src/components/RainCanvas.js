@@ -64,7 +64,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     }
     hasRebounded() {
       if (this.onceThrough) {
-        this.size -= 0.17
+        this.size -= 0.3
       }
     }
     respawn() {
@@ -113,10 +113,10 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     }
 
     draw() {
-      ctx.fillStyle = "blue"
+      ctx.fillStyle = "#007d9d"
       ctx.beginPath()
 
-      ctx.fillRect(this.x, this.y, this.size, this.size)
+      ctx.fillRect(this.x, this.y, this.size, this.size + 1)
       // ctx.fill();
     }
   }

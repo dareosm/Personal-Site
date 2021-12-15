@@ -5,9 +5,9 @@ $color_header-text-light: #111;
 $color_text-hover-dark: #555;
 $color_text-hover-light: #aaa;
 $color_hero-bg-light: #e0e6ee;
-$color_hero-bg-dark: #16181a;
+$color_hero-bg-dark: #13181d;
 $color_bg-light: #b9c6d3;
-$color_bg-dark: #21272c;
+$color_bg-dark: #1a232b;
 
 .dark-theme {
   color: $color_main-text-dark;
@@ -39,11 +39,12 @@ $color_bg-dark: #21272c;
   }
   .hero {
     background-color: $color_hero-bg-dark;
+    transition: background-color 500ms ease;
     .hero-component-container:hover {
       opacity: 0.5;
     }
   }
-  animation: toDark 500ms ease forwards;
+  // animation: toDark 500ms ease forwards;
 }
 
 .light-theme {
@@ -51,10 +52,10 @@ $color_bg-dark: #21272c;
   a {
     color: $color_main-text-light;
   }
-  border-color: $color_main-text-light;
 
   button {
     color: $color_main-text-light;
+    border-color: $color_main-text-light;
     &:hover {
       color: $color_main-text-dark;
       border-color: $color_main-text-light;
@@ -78,17 +79,19 @@ $color_bg-dark: #21272c;
   }
   .hero {
     background-color: $color_hero-bg-light;
+    transition: background-color 500ms ease;
     .hero-component-container:hover {
       opacity: 1;
       // box-shadow: 2px 2px 5px $color_bg;
     }
   }
-  animation: toLight 500ms ease forwards;
+  // animation: toLight 500ms ease forwards;
 }
 
 .light-theme-nav {
   button {
     color: $color_header-text-light;
+
     &:hover {
       color: $color_text-hover-light;
     }
@@ -107,11 +110,14 @@ $color_bg-dark: #21272c;
       background-color: $color_main-text-light;
     }
   }
+  // animation: toNavLight 500ms ease forwards;
 }
+
 .dark-theme-nav {
-  color: $color_header-text-dark;
+  // color: $color_header-text-dark;
   button {
     color: $color_header-text-dark;
+    // animation: toNavDark 500ms ease forwards;
   }
   .menu-toggle {
     span {
@@ -127,6 +133,7 @@ $color_bg-dark: #21272c;
   // h1 {
   //   color: $color_header-text-dark;
   // }
+  // animation: toNavDark 500ms ease forwards;
 }
 
 .light-theme-bg {
@@ -140,17 +147,17 @@ $color_bg-dark: #21272c;
 //Theme Toggle Animation
 @keyframes toLight {
   0% {
-    color: $color_main-text-dark;
+    // color: $color_main-text-dark;
   }
   100% {
-    color: $color_main-text-light;
+    // color: $color_main-text-light;
   }
 }
 @keyframes toDark {
   0% {
-    color: $color_main-text-light;
+    // color: $color_main-text-light;
   }
   100% {
-    color: $color_main-text-dark;
+    // color: $color_main-text-dark;
   }
 }

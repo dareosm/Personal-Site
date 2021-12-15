@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState, useLayoutEffect } from "react"
 import { Link } from "gatsby"
 import cloudsBg from "../assets/cloud-bg.png"
-import cloudsFore from "../assets/cloud-fore.png"
 import { Icon } from "@iconify/react"
 
 const Nav = ({ setNavRef, setDarkMode, darkMode, location }) => {
