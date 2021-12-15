@@ -15,8 +15,15 @@ $color_bg-dark: #1a232b;
   a {
     color: $color_main-text-dark;
   }
+  .buttonWrapper {
+    .hero-button {
+      background-color: $color_hero-bg-dark;
+    }
+  }
+
   button {
     color: $color_main-text-dark;
+
     &:hover {
       color: $color_main-text-light;
       border-color: $color_main-text-dark;
@@ -52,10 +59,16 @@ $color_bg-dark: #1a232b;
   a {
     color: $color_main-text-light;
   }
+  .buttonWrapper {
+    .hero-button {
+      background-color: $color_hero-bg-light;
+    }
+  }
 
   button {
     color: $color_main-text-light;
     border-color: $color_main-text-light;
+
     &:hover {
       color: $color_main-text-dark;
       border-color: $color_main-text-light;
