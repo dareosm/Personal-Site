@@ -1,23 +1,27 @@
 import React from "react"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
+import { useState, useLayoutEffect } from "react"
 
 const HeroComponent = ({ data }) => {
-  let imageData = null
-  if (data.cover) {
-    imageData = getImage(data.cover.localFile)
-  }
+  const [imageGridWidth, setImageGridWidth] = useState(null)
+  const [imageGridHeight, setImageGridHeight] = useState(null)
+  let imageData = getImage(data.cover.localFile)
   const getImageSize = image => {
     if (image > 300) {
       return 2
     }
     return 1
   }
+  useLayoutEffect(() => {
+    setImageGridWidth(getImageSize(imageData.width))
+    setImageGridHeight(getImageSize(imageData.height))
+  })
   return (
     <div
       className="hero-component-container"
       style={{
-        gridColumnEnd: `span ${getImageSize(imageData.width)}`,
-        gridRowEnd: `span ${getImageSize(imageData.height)}`,
+        gridColumnEnd: `span ${imageGridWidth}`,
+        gridRowEnd: `span ${imageGridHeight}`,
       }}
     >
       {data.has_gif ? (

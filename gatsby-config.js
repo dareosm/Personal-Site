@@ -39,7 +39,6 @@ module.exports = {
         defaults: {
           breakpoints: [450, 800, 1200],
           placeholder: `blurred`,
-          width: 1200,
         },
       },
     },
