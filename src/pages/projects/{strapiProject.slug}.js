@@ -26,28 +26,31 @@ const projectTemplate = ({ data }) => {
             alt={projectData.cover.alternativeText}
           />
           <div className="divided-content">
-            <aside className="quickfacts">
-              {projectData.design_tools.length > 0 && (
-                <div className="designed">
-                  <h3>Designed with</h3>
-                  <div className="logo-wrapper">
-                    {projectData.design_tools.map((tool, index) => {
-                      return <ToolsComponent data={tool} key={index} />
-                    })}
+            {(projectData.design_tools.length > 0 ||
+              projectData.build_tools.length > 0) && (
+              <aside className="quickfacts">
+                {projectData.design_tools.length > 0 && (
+                  <div className="designed">
+                    <h3>Designed with</h3>
+                    <div className="logo-wrapper">
+                      {projectData.design_tools.map((tool, index) => {
+                        return <ToolsComponent data={tool} key={index} />
+                      })}
+                    </div>
                   </div>
-                </div>
-              )}
-              {projectData.build_tools.length > 0 && (
-                <div className="built">
-                  <h3>Built with</h3>
-                  <div className="logo-wrapper">
-                    {projectData.build_tools.map((tool, index) => {
-                      return <ToolsComponent data={tool} key={index} />
-                    })}
+                )}
+                {projectData.build_tools.length > 0 && (
+                  <div className="built">
+                    <h3>Built with</h3>
+                    <div className="logo-wrapper">
+                      {projectData.build_tools.map((tool, index) => {
+                        return <ToolsComponent data={tool} key={index} />
+                      })}
+                    </div>
                   </div>
-                </div>
-              )}
-            </aside>
+                )}
+              </aside>
+            )}
             <div className="main-description">
               {projectData.description && (
                 <div className="only-rich-text">

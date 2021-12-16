@@ -21,3 +21,11 @@
     }
   }
 }
+
+@media only screen and (max-width: 550px) {
+  .tools-component {
+    .popup {
+      top: 45px;
+    }
+  }
+}

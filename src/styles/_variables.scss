@@ -15,11 +15,6 @@ $color_bg-dark: #1a232b;
   a {
     color: $color_main-text-dark;
   }
-  .buttonWrapper {
-    .hero-button {
-      background-color: $color_hero-bg-dark;
-    }
-  }
 
   button {
     color: $color_main-text-dark;
@@ -59,11 +54,6 @@ $color_bg-dark: #1a232b;
   a {
     color: $color_main-text-light;
   }
-  .buttonWrapper {
-    .hero-button {
-      background-color: $color_hero-bg-light;
-    }
-  }
 
   button {
     color: $color_main-text-light;
@@ -101,6 +91,7 @@ $color_bg-dark: #1a232b;
 }
 
 .light-theme-nav {
+  color: $color_header-text-light;
   button {
     color: $color_header-text-light;
 
