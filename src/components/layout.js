@@ -13,6 +13,8 @@ import "../styles/App.scss"
 import Nav from "../components/Nav"
 import Footer from "../components/Footer"
 import RainCanvas from "../components/RainCanvas"
+import { Helmet } from "react-helmet"
+import favicon from "../assets/logo2.png"
 
 const Layout = ({ children, location }) => {
   const pageRef = useRef(null)
@@ -28,33 +30,38 @@ const Layout = ({ children, location }) => {
     })
   )
   return (
-    <div
-      className={`${
-        darkMode ? "dark-theme dark-theme-bg" : "light-theme light-theme-bg"
-      } app`}
-      ref={pageRef}
-    >
-      <Nav
-        setNavRef={setNavRef}
-        setDarkMode={setDarkMode}
-        darkMode={darkMode}
-        location={location}
-      />
-      <RainCanvas
-        location={location}
-        pageRef={pageRef}
-        buttonState={hireButtonState}
-        buttonSize={hireButtonSize}
-        navRef={navRef}
-        darkMode={darkMode}
-      />
-      <main>{childrenWithProps}</main>
-      {location && location.pathname.replace(/\/+$/, "") !== "/contact" ? (
-        <Footer />
-      ) : (
-        ""
-      )}
-    </div>
+    <>
+      <Helmet>
+        <link rel="icon" href={favicon} />
+      </Helmet>
+      <div
+        className={`${
+          darkMode ? "dark-theme dark-theme-bg" : "light-theme light-theme-bg"
+        } app`}
+        ref={pageRef}
+      >
+        <Nav
+          setNavRef={setNavRef}
+          setDarkMode={setDarkMode}
+          darkMode={darkMode}
+          location={location}
+        />
+        <RainCanvas
+          location={location}
+          pageRef={pageRef}
+          buttonState={hireButtonState}
+          buttonSize={hireButtonSize}
+          navRef={navRef}
+          darkMode={darkMode}
+        />
+        <main>{childrenWithProps}</main>
+        {location && location.pathname.replace(/\/+$/, "") !== "/contact" ? (
+          <Footer />
+        ) : (
+          ""
+        )}
+      </div>
+    </>
   )
 }
 

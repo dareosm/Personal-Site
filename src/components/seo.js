@@ -9,8 +9,9 @@ import * as React from "react"
 import PropTypes from "prop-types"
 import { Helmet } from "react-helmet"
 import { useStaticQuery, graphql } from "gatsby"
+import { useLocation } from "@reach/router"
 
-function Seo({ description, lang, meta, title }) {
+function Seo({ description, lang, meta, title, image, imageAlt }) {
   const { site } = useStaticQuery(
     graphql`
       query {
@@ -19,54 +20,74 @@ function Seo({ description, lang, meta, title }) {
             title
             description
             author
+            siteUrl
+            defaultImage
+            defaultImageAlt
           }
         }
       }
     `
   )
-
+  const { pathname } = useLocation()
   const metaDescription = description || site.siteMetadata.description
   const defaultTitle = site.siteMetadata?.title
+
+  const seo = {
+    title: title || site.siteMetadata.title,
+    description: description || site.siteMetadata.description,
+    siteUrl: `${site.siteMetadata.siteUrl}${pathname}`,
+    image: image || site.siteMetadata.defaultImage,
+    siteName: site.siteMetadata.title,
+    imageAlt: imageAlt || site.siteMetadata.defaultImageAlt,
+  }
 
   return (
     <Helmet
       htmlAttributes={{
         lang,
       }}
-      title={title}
+      title={seo.title}
       titleTemplate={defaultTitle ? `%s | ${defaultTitle}` : null}
       meta={[
         {
           name: `description`,
-          content: metaDescription,
+          content: site.description,
         },
         {
           property: `og:title`,
-          content: title,
+          content: seo.title,
         },
         {
           property: `og:description`,
-          content: metaDescription,
+          content: seo.description,
         },
         {
           property: `og:type`,
           content: `website`,
         },
         {
-          name: `twitter:card`,
-          content: `summary`,
+          property: `og:image`,
+          content: seo.image,
         },
         {
-          name: `twitter:creator`,
-          content: site.siteMetadata?.author || ``,
+          property: `og:image:alt`,
+          content: seo.imageAlt,
         },
         {
-          name: `twitter:title`,
-          content: title,
+          property: `og:url`,
+          content: seo.siteUrl,
         },
         {
-          name: `twitter:description`,
-          content: metaDescription,
+          property: `og:site_name`,
+          content: seo.siteName,
+        },
+        {
+          property: `twitter:card`,
+          content: `summary_large_image`,
+        },
+        {
+          property: `twitter:image:alt`,
+          content: seo.imageAlt,
         },
       ].concat(meta)}
     />

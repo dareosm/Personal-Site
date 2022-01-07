@@ -6,7 +6,10 @@ import { graphql } from "gatsby"
 const Experiments = ({ data }) => {
   return (
     <>
-      <Seo title="experiments" />
+      <Seo
+        title="Experiments"
+        description="As part of programming websites, I like to make little experiments to sharpen my skills and hopefully make something cool or interesting. Check them out!"
+      />
       <div className="page-content">
         <header className="upper-content">
           <div className="header-content">

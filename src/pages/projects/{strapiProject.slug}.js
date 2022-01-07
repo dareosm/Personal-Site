@@ -9,10 +9,16 @@ import ToolsComponent from "../../components/ToolsComponent"
 
 const projectTemplate = ({ data }) => {
   const projectData = data.strapiProject
+  const projectSEO = data.strapiProject.SEO
   const coverImage = getImage(projectData.cover.localFile)
   return (
     <>
-      <Seo title={projectData.slug} />
+      <Seo
+        title={projectSEO.metaTitle}
+        description={projectSEO.metaDescription}
+        image={projectSEO.sharedImage.media.url}
+        imageAlt={projectSEO.sharedImage.alt}
+      />
       <div className="page-content post-template single-project">
         <header className="upper-content">
           <div className="header-content">
@@ -79,6 +85,17 @@ export const query = graphql`
       slug
       exerpt
       description
+      SEO {
+        metaTitle
+        metaDescription
+        preventIndexing
+        sharedImage {
+          alt
+          media {
+            url
+          }
+        }
+      }
       design_tools {
         iconify_icon
         title

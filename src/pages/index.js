@@ -92,7 +92,10 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
 
   return (
     <div className="home-content">
-      <Seo title="home" />
+      <Seo
+        title="Home"
+        description="Hi! I'm a freelance web developer and UI designer who is always looking for new projects. If you need a website, maybe check out what I have to offer."
+      />
       <div className="buttonWrapper">
         <div className="buttonContainer">
           <Link to="/contact">

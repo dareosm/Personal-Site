@@ -23,7 +23,10 @@ const Contact = () => {
   `)
   return (
     <>
-      <Seo title="contact" />
+      <Seo
+        title="Contact"
+        description="If you like my work and would like to work with me, get in contact and don't forget to check out my projects on other platforms!"
+      />
       <div className="page-content">
         <header className="upper-content">
           <div className="header-content">
