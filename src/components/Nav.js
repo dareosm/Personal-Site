@@ -6,7 +6,6 @@ import { Icon } from "@iconify/react"
 const Nav = ({ setNavRef, setDarkMode, darkMode, location }) => {
   const [menuClosed, setMenuClosed] = useState(true)
   const navRef = useRef(null)
-  // console.log(clouds);
   useEffect(() => {
     setNavRef(navRef)
   }, [navRef])
@@ -47,27 +46,27 @@ const Nav = ({ setNavRef, setDarkMode, darkMode, location }) => {
               </Link>
             </li>
           </ul>
-          <div
+          <button
             className="toggle-theme-button"
             onClick={() => {
               darkMode ? setDarkMode(false) : setDarkMode(true)
             }}
           >
             <Icon icon={darkMode ? "bi:sun" : "bi:cloud-rain"} width="35" />
-          </div>
+          </button>
         </div>
-        <div className={`menu-toggle ${menuClosed ? "" : "open"}`}>
-          <div
-            className={`btn ${menuClosed ? "not-active" : "active"}`}
-            onClick={() => {
-              menuClosed ? setMenuClosed(false) : setMenuClosed(true)
-            }}
-          >
+        <button
+          className={`menu-toggle ${menuClosed ? "" : "open"}`}
+          onClick={() => {
+            menuClosed ? setMenuClosed(false) : setMenuClosed(true)
+          }}
+        >
+          <div className={`btn ${menuClosed ? "not-active" : "active"}`}>
             <span></span>
             <span></span>
             <span></span>
           </div>
-        </div>
+        </button>
       </div>
       <div className="clouds-container">
         <div
@@ -76,8 +75,6 @@ const Nav = ({ setNavRef, setDarkMode, darkMode, location }) => {
             backgroundImage: `url(${cloudsBg})`,
             // filter: `${darkMode ? "none" : "invert(0.7)"}`,
             filter: `${darkMode ? "none" : "contrast(50%) brightness(190%)"}`,
-            // maskImage: `url(${cloudsBg})`,
-            // WebkitMaskImage: `url(${cloudsBg})`,
           }}
         ></div>
       </div>

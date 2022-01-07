@@ -15,6 +15,11 @@ $color_bg-dark: #1a232b;
   a {
     color: $color_main-text-dark;
   }
+  .menu-toggle {
+    &:hover {
+      background-color: transparent;
+    }
+  }
 
   button {
     color: $color_main-text-dark;

@@ -66,7 +66,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     buttonCollide() {
       if (
         this.buttonState &&
-        this.y >= this.buttonY - this.size &&
+        this.y >= this.buttonY - this.size * 2 &&
         this.y <= this.buttonY + 50 &&
         this.x >= this.buttonX &&
         this.x <= this.buttonX + this.buttonWidth

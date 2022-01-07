@@ -7,7 +7,6 @@
 
 import * as React from "react"
 import PropTypes from "prop-types"
-import { useStaticQuery, graphql } from "gatsby"
 import { useRef, useState } from "react"
 import "../styles/App.scss"
 import Nav from "../components/Nav"
@@ -26,7 +25,6 @@ const Layout = ({ children, location }) => {
     React.cloneElement(child, {
       setButtonState: setHireButtonState,
       setHireButtonSize: setHireButtonSize,
-      // location: location,
     })
   )
   return (

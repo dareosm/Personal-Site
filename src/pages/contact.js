@@ -1,10 +1,5 @@
 import React from "react"
-// import linkedIn from "../assets/linkedin.png"
-// import dribbble from "../assets/dribbble.png"
-// import email from "../assets/email.png"
-// import codepen from "../assets/codepen.png"
-// import gitlab from "../assets/gitlab.png"
-import { Link, useStaticQuery, graphql } from "gatsby"
+import { useStaticQuery, graphql } from "gatsby"
 import Seo from "../components/seo"
 import { Icon } from "@iconify/react"
 

@@ -29,7 +29,6 @@ function Seo({ description, lang, meta, title, image, imageAlt }) {
     `
   )
   const { pathname } = useLocation()
-  const metaDescription = description || site.siteMetadata.description
   const defaultTitle = site.siteMetadata?.title
 
   const seo = {
