@@ -1,7 +1,6 @@
 @import "./menu-animation";
 nav {
   filter: drop-shadow(10px 6px 12px rgba(0, 0, 0, 0.5));
-  // background-color: gray;
   position: absolute;
   width: 100vw;
   z-index: 2;
@@ -9,10 +8,6 @@ nav {
 
 .clouds-container {
   height: 120px;
-  // background-color: #262728;
-  // mask-repeat: repeat-x;
-  // -webkit-transform: translate3d(0, 0, 0);
-  // width: 103%;
   overflow: hidden;
 
   .clouds-bg {
@@ -22,10 +17,6 @@ nav {
     transition: filter 500ms ease;
     animation: move 1s infinite ease;
     width: 102%;
-    // position: relative;
-    // // top: -113%;
-    // animation: move 1s infinite ease;
-    // z-index: -1;
   }
 }
 
@@ -37,15 +28,9 @@ nav {
 
 .link-container {
   animation: move-nav 1s infinite ease;
-  // display: flex;
-
-  // justify-content: space-evenly;
-  // max-width: 500px;
   margin: 0 auto;
   position: relative;
   max-width: 1000px;
-  // width: fit-content;
-  // top: 10px;
   z-index: 1;
 
   .links {
@@ -57,11 +42,10 @@ nav {
 
   .toggle-theme-button {
     transition: color 500ms ease;
-    // float: right;
     position: absolute;
     top: 0;
     right: 0;
-    width: 40px;
+    // width: 40px;
     padding: 12px 20px;
     cursor: pointer;
   }
@@ -69,35 +53,26 @@ nav {
   button {
     font-size: 16px;
     white-space: nowrap;
-    // font-weight: 700;
     cursor: pointer;
     padding: 20px 20px;
-    // border-radius: 50px;
     border: none;
     background-color: transparent;
     &:hover {
       background-color: transparent;
       border: none;
-      // animation: flash 1s linear forwards;
-      // text-decoration: underline;
-      // background-color: white;
-      // box-shadow: 4px 4px $blur white, -4px -4px $blur white,
-      //   -4px 4px $blur white, 4px -4px $blur white;
     }
   }
 }
 .menu-toggle {
   position: absolute;
   right: 0px;
-  width: fit-content;
+  padding: 0;
   visibility: hidden;
   animation: move-nav 1s infinite ease;
   border: none;
   &:hover {
     background-color: transparent;
   }
-  // margin-top: 5px;
-
   z-index: 1;
 }
 
@@ -114,7 +89,6 @@ nav {
   }
   .link-container {
     max-width: 700px;
-    // top: -250px;
     position: static;
     text-align: center;
     .links {
@@ -135,32 +109,6 @@ nav {
     transition: transform 500ms ease;
   }
 }
-
-// @keyframes move {
-//   0% {
-//     // -webkit-mask-position: 100%;
-//     mask-position: 5px -10px;
-//   }
-//   50% {
-//     // -webkit-mask-position: 100%;
-//     mask-position: 0 0;
-//   }
-//   100% {
-//     // -webkit-mask-position: 100%;
-//     mask-position: 5px -10px;
-//   }
-// }
-// @keyframes move {
-//   0% {
-//     background-position: -5px -2px;
-//   }
-//   50% {
-//     background-position: 0 0;
-//   }
-//   100% {
-//     background-position: -5px -2px;
-//   }
-// }
 @keyframes move {
   0% {
     transform: translate(-5px, -2px);
