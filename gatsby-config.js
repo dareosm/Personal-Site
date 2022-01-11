@@ -12,7 +12,7 @@ module.exports = {
       resolve: `gatsby-source-strapi`,
       options: {
         apiURL: process.env.DEPLOY_URL
-          ? "https://fathomless-forest-19349.herokuapp.com/"
+          ? "https://fathomless-forest-19349.herokuapp.com"
           : "http://localhost:3005",
         queryLimit: 1000,
         collectionTypes: ["experiment", "project"],
