@@ -3,8 +3,6 @@
   margin-right: 20px;
   position: relative;
   svg {
-    // width: 50px;
-
     &:hover ~ .popup {
       opacity: 1;
     }
@@ -12,7 +10,6 @@
   .popup {
     opacity: 0;
     position: absolute;
-    // right: 20%;
     text-align: center;
     transition: opacity 300ms ease;
     p {

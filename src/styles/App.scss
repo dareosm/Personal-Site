@@ -37,14 +37,7 @@ ul {
 }
 
 .app {
-  // background-size: cover;
-  // position: relative;
-  // z-index: 0;
-  // min-height: 100vh;
   position: relative;
-  // color: $color_main-text;
-  // background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60.28%, #000000 100%),
-  //   #34414e;
   transition: background-color 500ms ease;
   z-index: 0;
   min-height: 100vh;
@@ -57,9 +50,6 @@ main {
 }
 
 body {
-  // height: 100vh;
-
-  // #263038
   overflow-x: hidden;
   min-height: 100%;
   min-width: 100vw;
@@ -68,17 +58,13 @@ body {
 * {
   margin: 0;
   padding: 0;
-  // box-sizing: border-box;
 }
 
 button {
   padding: 10px 20px;
   border: 4px solid;
-  // color: $color_main-text;
   background-color: transparent;
   &:hover {
-    // background-color: $color_main-text;
-    // color: $color_text-hover;
     cursor: pointer;
   }
 }
@@ -102,20 +88,8 @@ p,
 }
 
 a {
-  // color: $color_main-text;
   text-decoration: none;
 }
-
-// button,
-// a,
-// p,
-// h1,
-// h2,
-// h3,
-// h4,
-// h5 {
-//   transition: color 500ms ease;
-// }
 
 .post-template {
   .upper-content {
@@ -132,11 +106,9 @@ a {
     .quickfacts {
       float: right;
       margin: 20px;
-      // height: 280px;
       .designed,
       .built {
         margin-bottom: 30px;
-        // height: 140px;
       }
       .logo-wrapper {
         margin: 20px auto 0 auto;
@@ -155,16 +127,11 @@ a {
   padding-top: 190px;
   margin: 0 auto;
   margin-bottom: 50px;
-  // width: 100%;
   max-width: 1000px;
-  // background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60.28%, #000000 100%),
-  //   #263038;
-
   z-index: -1;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  // align-items: center;
 
   h1 {
     margin-bottom: 30px;
@@ -174,13 +141,10 @@ a {
 .lower-content {
   max-width: 1000px;
   margin: 0 auto;
-  // color: $color_main-text;
 }
 
 footer {
-  // color: $color_main-text;
   padding: 20px 0;
-  // padding-top: 60px;
   width: 100%;
   position: relative;
   z-index: 1;
@@ -196,7 +160,6 @@ footer {
   .seperator {
     width: 7px;
     height: 7px;
-    // background-color: $color_main-text;
     display: inline-block;
   }
 }
@@ -224,12 +187,6 @@ footer {
     }
   }
   .post-template {
-    // .upper-content {
-    //   .header-content {
-    //   }
-    //   margin-bottom: 0;
-    // }
-
     .lower-content {
       .written-content {
         line-height: 25px;
@@ -239,35 +196,20 @@ footer {
       }
       .quickfacts {
         display: flex;
-        // justify-content: space-evenly;
         float: none;
         margin: 0;
         line-height: 25px;
         gap: 20px;
-        // height: 100px;
         svg {
           width: 40px;
         }
         .designed,
         .built {
-          // width: 150px;
           margin-bottom: 0px;
-          // text-align: center;
-          // height: 100px;
         }
-        // margin: 20px;
-        // .designed,
-        // .built {
-        //   margin-bottom: 40px;
-        // }
         .logo-wrapper {
           margin: 5px auto 0 auto;
           height: 62px;
-          // img {
-          //   padding: 5px;
-          //   width: 50px;
-          //   height: auto;
-          // }
         }
       }
     }
