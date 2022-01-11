@@ -1,9 +1,28 @@
 import React from "react"
 import ExperimentItem from "../components/ExperimentItem"
 import Seo from "../components/seo"
-import { graphql } from "gatsby"
+import { useStaticQuery, graphql } from "gatsby"
 
-const Experiments = ({ data }) => {
+const Experiments = () => {
+  const data = useStaticQuery(graphql`
+    query experimentListQuery {
+      allStrapiExperiment {
+        nodes {
+          title
+          subtitle
+          project_link
+          video_link
+          cover {
+            localFile {
+              childImageSharp {
+                gatsbyImageData(width: 300)
+              }
+            }
+          }
+        }
+      }
+    }
+  `)
   return (
     <>
       <Seo
@@ -35,23 +54,3 @@ const Experiments = ({ data }) => {
 }
 
 export default Experiments
-
-export const query = graphql`
-  query experimentListQuery {
-    allStrapiExperiment {
-      nodes {
-        title
-        subtitle
-        project_link
-        video_link
-        cover {
-          localFile {
-            childImageSharp {
-              gatsbyImageData(width: 300)
-            }
-          }
-        }
-      }
-    }
-  }
-`

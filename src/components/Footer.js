@@ -1,11 +1,29 @@
 import React from "react"
-import { Link } from "gatsby"
+import { Link, useStaticQuery, graphql } from "gatsby"
 
 const Footer = () => {
+  const data = useStaticQuery(graphql`
+    query footerQuery {
+      strapiFooter {
+        links {
+          title
+          url
+        }
+      }
+    }
+  `)
   return (
     <footer>
       <ul>
-        <Link to="#">
+        {data &&
+          data.strapiFooter.links.map((item, index) => {
+            return (
+              <a href={item.url} key={index}>
+                <li>{item.title}</li>
+              </a>
+            )
+          })}
+        {/* <Link to="#">
           <li>Dribbble</li>
         </Link>
         <li>
@@ -19,7 +37,7 @@ const Footer = () => {
         </li>
         <Link to="#">
           <li>LinkedIn</li>
-        </Link>
+        </Link> */}
       </ul>
     </footer>
   )

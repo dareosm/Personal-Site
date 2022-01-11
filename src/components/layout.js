@@ -13,7 +13,7 @@ import Nav from "../components/Nav"
 import Footer from "../components/Footer"
 import RainCanvas from "../components/RainCanvas"
 import { Helmet } from "react-helmet"
-import favicon from "../assets/logo2.png"
+import favicon from "../assets/logo.png"
 
 const Layout = ({ children, location }) => {
   const pageRef = useRef(null)

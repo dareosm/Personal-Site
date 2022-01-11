@@ -16,7 +16,7 @@ module.exports = {
           : "http://localhost:3005",
         queryLimit: 1000,
         collectionTypes: ["experiment", "project"],
-        singleTypes: ["homepage", "contact"],
+        singleTypes: ["homepage", "contact", "footer"],
       },
     },
 

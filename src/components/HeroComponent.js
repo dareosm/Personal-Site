@@ -15,7 +15,7 @@ const HeroComponent = ({ data }) => {
   useLayoutEffect(() => {
     setImageGridWidth(getImageSize(imageData.width))
     setImageGridHeight(getImageSize(imageData.height))
-  })
+  }, [imageData.width, imageData.height])
   return (
     <div
       className="hero-component-container"
