@@ -105,7 +105,12 @@ a {
     }
     .quickfacts {
       float: right;
-      margin: 20px;
+      margin: 0px 20px 20px 20px;
+      a,
+      button {
+        width: 100%;
+        // margin-bottom: 15px;
+      }
       .designed,
       .built {
         margin-bottom: 30px;
@@ -196,16 +201,19 @@ footer {
       }
       .quickfacts {
         display: flex;
+        flex-wrap: wrap;
         float: none;
         margin: 0;
         line-height: 25px;
         gap: 20px;
+        justify-content: space-between;
         svg {
           width: 40px;
         }
         .designed,
         .built {
           margin-bottom: 0px;
+          width: 45%;
         }
         .logo-wrapper {
           margin: 5px auto 0 auto;
@@ -222,5 +230,20 @@ footer {
   }
   h3 {
     font-size: 16px;
+  }
+}
+
+@media only screen and (max-width: 350px) {
+  .post-template {
+    .lower-content {
+      .quickfacts {
+        display: block;
+        .designed,
+        .built {
+          margin-bottom: 0px;
+          width: 100%;
+        }
+      }
+    }
   }
 }

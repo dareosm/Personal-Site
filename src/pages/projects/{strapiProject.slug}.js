@@ -33,7 +33,8 @@ const projectTemplate = ({ data }) => {
           />
           <div className="divided-content">
             {(projectData.design_tools.length > 0 ||
-              projectData.build_tools.length > 0) && (
+              projectData.build_tools.length > 0 ||
+              projectData.link) && (
               <aside className="quickfacts">
                 {projectData.design_tools.length > 0 && (
                   <div className="designed">
@@ -47,13 +48,18 @@ const projectTemplate = ({ data }) => {
                 )}
                 {projectData.build_tools.length > 0 && (
                   <div className="built">
-                    <h3>Built with</h3>
+                    <h3>Programmed with</h3>
                     <div className="logo-wrapper">
                       {projectData.build_tools.map((tool, index) => {
                         return <ToolsComponent data={tool} key={index} />
                       })}
                     </div>
                   </div>
+                )}
+                {projectData.link && (
+                  <a href={projectData.link}>
+                    <button>Visit Project</button>
+                  </a>
                 )}
               </aside>
             )}
@@ -85,6 +91,7 @@ export const query = graphql`
       slug
       exerpt
       description
+      link
       SEO {
         metaTitle
         metaDescription
