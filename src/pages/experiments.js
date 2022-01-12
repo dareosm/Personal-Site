@@ -8,6 +8,17 @@ const Experiments = () => {
     query experimentListQuery {
       strapiExperimentPage {
         description
+        seo {
+          metaTitle
+          metaDescription
+          preventIndexing
+          sharedImage {
+            alt
+            media {
+              url
+            }
+          }
+        }
       }
       allStrapiExperiment {
         nodes {
@@ -26,11 +37,14 @@ const Experiments = () => {
       }
     }
   `)
+  const strapiSeo = data.strapiExperimentPage.seo
   return (
     <>
       <Seo
-        title="Experiments"
-        description="As part of programming websites, I like to make little experiments to sharpen my skills and hopefully make something cool or interesting. Check them out!"
+        title={strapiSeo.metaTitle}
+        description={strapiSeo.metaDescription}
+        image={strapiSeo.sharedImage.media.url}
+        imageAlt={strapiSeo.sharedImage.alt}
       />
       <div className="page-content">
         <header className="upper-content">

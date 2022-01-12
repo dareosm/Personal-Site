@@ -13,14 +13,29 @@ const Contact = () => {
           url
           iconify_icon
         }
+        seo {
+          metaTitle
+          metaDescription
+          preventIndexing
+          sharedImage {
+            alt
+            media {
+              url
+            }
+          }
+        }
       }
     }
   `)
+
+  const strapiSeo = data.strapiContact.seo
   return (
     <>
       <Seo
-        title="Contact"
-        description="If you like my work and would like to work with me, get in contact and don't forget to check out my projects on other platforms!"
+        title={strapiSeo.metaTitle}
+        description={strapiSeo.metaDescription}
+        image={strapiSeo.sharedImage.media.url}
+        imageAlt={strapiSeo.sharedImage.alt}
       />
       <div className="page-content">
         <header className="upper-content">

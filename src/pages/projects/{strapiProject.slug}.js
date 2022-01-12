@@ -18,6 +18,7 @@ const projectTemplate = ({ data }) => {
         description={projectSEO.metaDescription}
         image={projectSEO.sharedImage.media.url}
         imageAlt={projectSEO.sharedImage.alt}
+        preventIndexing={projectSEO.preventIndexing}
       />
       <div className="page-content post-template single-project">
         <header className="upper-content">

@@ -43,6 +43,17 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
         hero_headline
         hero_subheadline
         body
+        seo {
+          metaTitle
+          metaDescription
+          preventIndexing
+          sharedImage {
+            alt
+            media {
+              url
+            }
+          }
+        }
       }
     }
   `)
@@ -65,6 +76,7 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
   }
 
   const strapiData = data.strapiHomepage
+  const strapiSeo = strapiData.seo
   const writtenContent = strapiData.body
   const heroHeadline = strapiData.hero_headline
   const heroSubHeadline = strapiData.hero_subheadline
@@ -88,8 +100,11 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
   return (
     <div className="home-content">
       <Seo
-        title="Home"
-        description="Hi! I'm a freelance web developer and UI designer who is always looking for new projects. If you need a website, maybe check out what I have to offer."
+        title={strapiSeo.metaTitle}
+        description={strapiSeo.metaDescription}
+        image={strapiSeo.sharedImage.media.url}
+        imageAlt={strapiSeo.sharedImage.alt}
+        preventIndexing={strapiSeo.preventIndexing}
       />
       <div className="buttonWrapper">
         <div className="buttonContainer">

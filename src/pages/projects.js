@@ -4,11 +4,14 @@ import Seo from "../components/seo"
 import { graphql } from "gatsby"
 
 const Projects = ({ data }) => {
+  const strapiSeo = data.strapiProjectPage.seo
   return (
     <>
       <Seo
-        title="Projects"
-        description="From the drawing board to the keyboard, my projects are what highlight my skills as a developer and designer. See what I have built for others."
+        title={strapiSeo.metaTitle}
+        description={strapiSeo.metaDescription}
+        image={strapiSeo.sharedImage.media.url}
+        imageAlt={strapiSeo.sharedImage.alt}
       />
       <div className="page-content">
         <header className="upper-content">
@@ -33,6 +36,17 @@ export const query = graphql`
   query projectListQuery {
     strapiProjectPage {
       description
+      seo {
+        metaTitle
+        metaDescription
+        preventIndexing
+        sharedImage {
+          alt
+          media {
+            url
+          }
+        }
+      }
     }
     allStrapiProject {
       nodes {

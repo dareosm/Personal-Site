@@ -8,9 +8,10 @@ module.exports = {
     description: `If you are seeing this then the web dev (me) has made a boo boo.`,
     author: `dareosMyr`,
     siteUrl: `https://www.dareosmeyer.com`,
-    defaultImage: `https://res.cloudinary.com/dupmgz46v/image/upload/v1641496244/default_ogimage_k3frko.png`,
+    defaultImage: `https://res.cloudinary.com/dupmgz46v/image/upload/v1641496244/personal%20site/static%20assets/default_ogimage_k3frko.png`,
     defaultImageAlt: `Pixel art grey clouds above a dark blue background with the text Dareos Meyer, Programmer Designer Writer.`,
   },
+
   plugins: [
     {
       resolve: `gatsby-source-strapi`,

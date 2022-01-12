@@ -11,7 +11,15 @@ import { Helmet } from "react-helmet"
 import { useStaticQuery, graphql } from "gatsby"
 import { useLocation } from "@reach/router"
 
-function Seo({ description, lang, meta, title, image, imageAlt }) {
+function Seo({
+  description,
+  lang,
+  meta,
+  title,
+  image,
+  imageAlt,
+  preventIndexing,
+}) {
   const { site } = useStaticQuery(
     graphql`
       query {
@@ -30,6 +38,16 @@ function Seo({ description, lang, meta, title, image, imageAlt }) {
   )
   const { pathname } = useLocation()
   const defaultTitle = site.siteMetadata?.title
+  const robotsMeta = [
+    {
+      name: `robots`,
+      content: `noindex`,
+    },
+    {
+      name: `googlebots`,
+      content: `noindex`,
+    },
+  ]
 
   const seo = {
     title: title || site.siteMetadata.title,
@@ -38,6 +56,7 @@ function Seo({ description, lang, meta, title, image, imageAlt }) {
     image: image || site.siteMetadata.defaultImage,
     siteName: site.siteMetadata.title,
     imageAlt: imageAlt || site.siteMetadata.defaultImageAlt,
+    preventIndexing: preventIndexing ? robotsMeta : [],
   }
 
   return (
@@ -88,7 +107,9 @@ function Seo({ description, lang, meta, title, image, imageAlt }) {
           property: `twitter:image:alt`,
           content: seo.imageAlt,
         },
-      ].concat(meta)}
+      ]
+        .concat(meta)
+        .concat(seo.preventIndexing)}
     />
   )
 }
