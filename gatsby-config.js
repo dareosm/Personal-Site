@@ -11,9 +11,7 @@ module.exports = {
     {
       resolve: `gatsby-source-strapi`,
       options: {
-        apiURL: process.env.DEPLOY_URL
-          ? "https://fathomless-forest-19349.herokuapp.com"
-          : "http://localhost:3005",
+        apiURL: process.env.DEPLOY_URL,
         queryLimit: 1000,
         collectionTypes: ["experiment", "project"],
         singleTypes: ["homepage", "contact", "footer"],
@@ -29,13 +27,6 @@ module.exports = {
     },
     `gatsby-plugin-react-helmet`,
     `gatsby-plugin-image`,
-    {
-      resolve: `gatsby-source-filesystem`,
-      options: {
-        name: `images`,
-        path: `${__dirname}/src/images`,
-      },
-    },
     `gatsby-transformer-sharp`,
     {
       resolve: `gatsby-plugin-sharp`,
