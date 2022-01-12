@@ -14,12 +14,7 @@ const Projects = ({ data }) => {
         <header className="upper-content">
           <div className="header-content">
             <h1>Projects</h1>
-            <p>
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Hic
-              delectus a velit nisi asperiores quod nemo, impedit ut ex, alias
-              voluptas esse laborum repellat dolorem eaque deserunt rerum!
-              Voluptate, nobis.
-            </p>
+            <p>{data.strapiProjectPage.description}</p>
           </div>
         </header>
         <main className="lower-content">
@@ -36,6 +31,9 @@ export default Projects
 
 export const query = graphql`
   query projectListQuery {
+    strapiProjectPage {
+      description
+    }
     allStrapiProject {
       nodes {
         title

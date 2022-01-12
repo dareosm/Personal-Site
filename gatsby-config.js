@@ -1,3 +1,7 @@
+require("dotenv").config({
+  path: `.env.${process.env.NODE_ENV}`,
+})
+
 module.exports = {
   siteMetadata: {
     title: `Dareos Meyer's Freelance Portfolio`,
@@ -14,7 +18,13 @@ module.exports = {
         apiURL: process.env.DEPLOY_URL,
         queryLimit: 1000,
         collectionTypes: ["experiment", "project"],
-        singleTypes: ["homepage", "contact", "footer"],
+        singleTypes: [
+          "homepage",
+          "contact",
+          "footer",
+          "experiment-page",
+          "project-page",
+        ],
       },
     },
 
