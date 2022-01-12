@@ -149,7 +149,7 @@ a {
 }
 
 footer {
-  padding: 20px 0;
+  padding-top: 20px;
   width: 100%;
   position: relative;
   z-index: 1;
@@ -166,6 +166,12 @@ footer {
     width: 7px;
     height: 7px;
     display: inline-block;
+  }
+  p {
+    text-align: center;
+    margin: 20px auto;
+    font-size: 11pt;
+    line-height: 20px;
   }
 }
 

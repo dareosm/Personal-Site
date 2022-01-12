@@ -54,9 +54,9 @@ const Layout = ({ children, location }) => {
         />
         <main>{childrenWithProps}</main>
         {location && location.pathname.replace(/\/+$/, "") !== "/contact" ? (
-          <Footer />
+          <Footer links={true} />
         ) : (
-          ""
+          <Footer links={false} />
         )}
       </div>
     </>
