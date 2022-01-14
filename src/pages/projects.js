@@ -48,11 +48,12 @@ export const query = graphql`
         }
       }
     }
-    allStrapiProject {
+    allStrapiProject(sort: { fields: [completed], order: DESC }) {
       nodes {
         title
         exerpt
         projectPath: gatsbyPath(filePath: "/projects/{strapiProject.slug}")
+        completed(formatString: "MMMM Do, YYYY")
         cover {
           localFile {
             childImageSharp {

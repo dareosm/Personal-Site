@@ -7,8 +7,12 @@
   .text {
     width: 500px;
     p {
-      margin: 20px 0;
+      margin: 10px 0;
       line-height: 30px;
+    }
+    h5 {
+      margin-top: 10px;
+      font-size: 13px;
     }
   }
   .image {
@@ -32,7 +36,7 @@
       width: auto;
       position: relative;
       p {
-        margin: 20px 0;
+        margin: 10px 0;
         font-size: 16px;
         line-height: 30px;
       }

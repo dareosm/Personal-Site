@@ -24,6 +24,7 @@ const projectTemplate = ({ data }) => {
         <header className="upper-content">
           <div className="header-content">
             <h1>{projectData.title}</h1>
+            <h5>{projectData.completed}</h5>
           </div>
         </header>
         <main className="lower-content">
@@ -92,6 +93,7 @@ export const query = graphql`
       slug
       exerpt
       description
+      completed(formatString: "MMMM Do, YYYY")
       link
       SEO {
         metaTitle
