@@ -67,6 +67,11 @@ $color_bg-dark: #1a232b;
       background-color: $color_main-text-light;
     }
   }
+  .menu-toggle {
+    &:hover {
+      background-color: transparent;
+    }
+  }
 
   li {
     &:hover {
