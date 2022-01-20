@@ -101,6 +101,14 @@ a {
       h5 {
         margin-bottom: 10px;
       }
+      .details {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        :first-child {
+          margin-right: 20px;
+        }
+      }
     }
     margin-bottom: 0;
   }
@@ -187,7 +195,7 @@ footer {
   }
 }
 
-@media only screen and (max-width: 550px) {
+@media only screen and (max-width: 650px) {
   .upper-content {
     margin-bottom: 0;
   }
@@ -204,6 +212,14 @@ footer {
     }
   }
   .post-template {
+    .upper-content {
+      .header-content {
+        .details {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    }
     .lower-content {
       .written-content {
         line-height: 25px;
