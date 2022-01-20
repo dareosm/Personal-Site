@@ -20,7 +20,7 @@ const Experiments = () => {
           }
         }
       }
-      allStrapiExperiment {
+      allStrapiExperiment(sort: { fields: [date_completed], order: DESC }) {
         nodes {
           title
           subtitle
