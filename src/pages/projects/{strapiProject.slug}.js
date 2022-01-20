@@ -53,7 +53,7 @@ const projectTemplate = ({ data }) => {
                 )}
                 {projectData.build_tools.length > 0 && (
                   <div className="built">
-                    <h3>Programmed with</h3>
+                    <h3>Built with</h3>
                     <div className="logo-wrapper">
                       {projectData.build_tools.map((tool, index) => {
                         return <ToolsComponent data={tool} key={index} />
