@@ -54,6 +54,7 @@ export const query = graphql`
         exerpt
         projectPath: gatsbyPath(filePath: "/projects/{strapiProject.slug}")
         completed(formatString: "MMMM Do, YYYY")
+        tag
         cover {
           localFile {
             childImageSharp {

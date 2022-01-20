@@ -8,7 +8,11 @@ const ProjectItem = ({ data }) => {
     <div className="project-container">
       <div className="text">
         <h2>{data.title}</h2>
-        <h5>{data.completed}</h5>
+        <div className="details">
+          <h5>{data.tag}</h5>
+          <h5>{data.completed}</h5>
+        </div>
+
         <p>{data.exerpt}</p>
         <Link to={data.projectPath}>
           <button>More info</button>
