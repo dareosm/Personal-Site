@@ -43,7 +43,7 @@ const projectTemplate = ({ data }) => {
               <aside className="quickfacts">
                 {projectData.design_tools.length > 0 && (
                   <div className="designed">
-                    <h3>Designed with</h3>
+                    <h4>Designed with</h4>
                     <div className="logo-wrapper">
                       {projectData.design_tools.map((tool, index) => {
                         return <ToolsComponent data={tool} key={index} />
@@ -53,7 +53,7 @@ const projectTemplate = ({ data }) => {
                 )}
                 {projectData.build_tools.length > 0 && (
                   <div className="built">
-                    <h3>Built with</h3>
+                    <h4>Built with</h4>
                     <div className="logo-wrapper">
                       {projectData.build_tools.map((tool, index) => {
                         return <ToolsComponent data={tool} key={index} />

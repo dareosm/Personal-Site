@@ -120,6 +120,7 @@ a {
     .quickfacts {
       float: right;
       margin: 0px 20px 20px 20px;
+      min-width: 275px;
       a,
       button {
         width: 100%;
@@ -233,7 +234,7 @@ footer {
         float: none;
         margin: 0;
         line-height: 25px;
-        gap: 20px;
+        // gap: 20px;
         justify-content: space-between;
         svg {
           width: 40px;
@@ -241,7 +242,8 @@ footer {
         .designed,
         .built {
           margin-bottom: 0px;
-          width: 45%;
+          margin-right: 10px;
+          // width: 45%;
         }
         .logo-wrapper {
           margin: 5px auto 0 auto;
