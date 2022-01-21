@@ -20,7 +20,6 @@
 
 html {
   min-height: 100%;
-  font-size: 18px;
 }
 
 .page-content {
@@ -200,9 +199,6 @@ footer {
   .upper-content {
     margin-bottom: 0;
   }
-  html {
-    font-size: 18px;
-  }
   footer {
     padding-top: 20px;
     ul {
@@ -258,12 +254,12 @@ footer {
   h1 {
     font-size: 26px;
   }
-  h3 {
-    font-size: 16px;
-  }
 }
 
 @media only screen and (max-width: 350px) {
+  .page-content {
+    padding: 0 15px;
+  }
   .post-template {
     .lower-content {
       .quickfacts {
