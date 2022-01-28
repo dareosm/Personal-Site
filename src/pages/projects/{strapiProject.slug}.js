@@ -126,15 +126,6 @@ export const query = graphql`
         }
         alternativeText
       }
-      images {
-        localFile {
-          childImageSharp {
-            gatsbyImageData
-          }
-        }
-        alternativeText
-        caption
-      }
       description_component {
         description
         image {
