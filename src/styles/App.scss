@@ -83,7 +83,7 @@ p,
   font-family: "Lato Regular";
   max-width: 1000px;
   line-height: 40px;
-  margin: 30px 0;
+  margin: 20px 0;
 }
 
 a {
@@ -113,6 +113,23 @@ a {
   }
 
   .lower-content {
+    .main-description {
+      p,
+      li {
+        font-size: 17px;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      li {
+        line-height: 30px;
+        font-family: "Lato Regular";
+        &:hover {
+          color: unset;
+        }
+        margin: 10px 0;
+      }
+    }
     .written-content {
       line-height: 25px;
     }
