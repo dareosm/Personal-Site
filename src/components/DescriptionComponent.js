@@ -16,7 +16,7 @@ const descriptionComponent = ({ data }) => {
                     alt={image.alternativeText}
                     className="description-image"
                   />
-                  <p>{image.caption}</p>
+                  <p className="caption">{image.caption}</p>
                 </div>
               )
             })}
@@ -39,12 +39,15 @@ const descriptionComponent = ({ data }) => {
           !component.image_cards &&
           component.image.map((image, index) => {
             return (
-              <GatsbyImage
-                image={getImage(image.localFile)}
-                alt={image.alternativeText}
-                className="description-image"
-                key={index}
-              />
+              <div className="full-image-container">
+                <GatsbyImage
+                  image={getImage(image.localFile)}
+                  alt={image.alternativeText}
+                  className="description-image"
+                  key={index}
+                />
+                {image.caption && <p className="caption">{image.caption}</p>}
+              </div>
             )
           })}
         {component.description && (
