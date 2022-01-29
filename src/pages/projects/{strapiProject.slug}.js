@@ -2,8 +2,8 @@ import React from "react"
 import Seo from "../../components/seo"
 import { graphql } from "gatsby"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
-import "react-responsive-carousel/lib/styles/carousel.min.css"
 import ReactMarkdown from "react-markdown"
+import remarkGfm from "remark-gfm"
 import DescriptionComponent from "../../components/DescriptionComponent"
 import ToolsComponent from "../../components/ToolsComponent"
 
@@ -71,7 +71,10 @@ const projectTemplate = ({ data }) => {
             <div className="main-description">
               {projectData.description && (
                 <div className="only-rich-text">
-                  <ReactMarkdown children={projectData.description} />
+                  <ReactMarkdown
+                    children={projectData.description}
+                    remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
+                  />
                 </div>
               )}
               {projectData.description_component.length > 0 && (

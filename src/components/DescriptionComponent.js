@@ -1,6 +1,7 @@
 import React from "react"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
 import ReactMarkdown from "react-markdown"
+import remarkGfm from "remark-gfm"
 
 const descriptionComponent = ({ data }) => {
   return data.map((component, index) => {
@@ -51,7 +52,10 @@ const descriptionComponent = ({ data }) => {
             )
           })}
         {component.description && (
-          <ReactMarkdown children={component.description} />
+          <ReactMarkdown
+            children={component.description}
+            remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
+          />
         )}
       </div>
     )
