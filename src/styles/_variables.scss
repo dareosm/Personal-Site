@@ -10,6 +10,8 @@ $color_hero-bg-light: #e0e6ee;
 $color_hero-bg-dark: #13181d;
 $color_bg-light: #b9c6d3;
 $color_bg-dark: #1a232b;
+$color_code-bg-dark: #313d47;
+$color_code-bg-light: #8699b1;
 
 .dark-theme {
   color: $color_main-text-dark;
@@ -54,6 +56,10 @@ $color_bg-dark: #1a232b;
   }
   .caption {
     color: $color_caption-text-dark;
+  }
+  pre code,
+  code {
+    background: $color_code-bg-dark;
   }
 }
 
@@ -101,6 +107,10 @@ $color_bg-dark: #1a232b;
   }
   .caption {
     color: $color_caption-text-light;
+  }
+  pre code,
+  code {
+    background: $color_code-bg-light;
   }
 }
 
