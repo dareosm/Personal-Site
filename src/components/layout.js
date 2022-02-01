@@ -53,7 +53,7 @@ const Layout = ({ children, location }) => {
           darkMode={darkMode}
         />
         <main>{childrenWithProps}</main>
-        {location && location.pathname.replace(/\/+$/, "") !== "/contact" ? (
+        {location && location.pathname.replace(/\/+$/, "") !== "/about" ? (
           <Footer links={true} />
         ) : (
           <Footer links={false} />

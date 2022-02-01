@@ -41,8 +41,8 @@ const Nav = ({ setNavRef, setDarkMode, darkMode, location }) => {
               </Link>
             </li>
             <li>
-              <Link to="/contact">
-                <button>Hire me</button>
+              <Link to="/about">
+                <button>About me</button>
               </Link>
             </li>
           </ul>

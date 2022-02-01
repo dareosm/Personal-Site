@@ -2,8 +2,10 @@ import React from "react"
 import { useStaticQuery, graphql } from "gatsby"
 import Seo from "../components/seo"
 import { Icon } from "@iconify/react"
+import ReactMarkdown from "react-markdown"
+import remarkGfm from "remark-gfm"
 
-const Contact = () => {
+const About = () => {
   const data = useStaticQuery(graphql`
     query ContactQuery {
       strapiContact {
@@ -40,13 +42,17 @@ const Contact = () => {
       <div className="page-content">
         <header className="upper-content">
           <div className="header-content">
-            <h1>Contact</h1>
-            <p>{data.strapiContact.body}</p>
+            <h1>About me</h1>
+            <ReactMarkdown
+              remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
+            >
+              {data.strapiContact.body}
+            </ReactMarkdown>
           </div>
         </header>
         <main className="lower-content">
           <div className="contact-container">
-            <div className="icon"></div>
+            <h3 className="socials">Connect:</h3>
             <ul className="social-links">
               {data.strapiContact.socials.map((item, index) => {
                 return (
@@ -55,9 +61,9 @@ const Contact = () => {
                       <Icon
                         className="icon"
                         icon={item.iconify_icon}
-                        width="45"
+                        width="35"
                       />
-                      <h3>{item.title}</h3>
+                      <h4>{item.title}</h4>
                     </li>
                   </a>
                 )
@@ -70,4 +76,4 @@ const Contact = () => {
   )
 }
 
-export default Contact
+export default About
