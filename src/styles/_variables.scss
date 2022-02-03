@@ -61,6 +61,9 @@ $color_code-bg-light: #8699b1;
   code {
     background: $color_code-bg-dark;
   }
+  strong {
+    color: #69cde8;
+  }
 }
 
 .light-theme {
@@ -111,6 +114,9 @@ $color_code-bg-light: #8699b1;
   pre code,
   code {
     background: $color_code-bg-light;
+  }
+  strong {
+    color: #007d9d;
   }
 }
 

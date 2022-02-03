@@ -108,7 +108,7 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
       />
       <div className="buttonWrapper">
         <div className="buttonContainer">
-          <Link to="/contact">
+          <Link to="/about">
             <button
               className="hero-button"
               ref={buttonRef}
