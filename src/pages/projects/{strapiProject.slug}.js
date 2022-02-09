@@ -124,7 +124,7 @@ export const query = graphql`
       cover {
         localFile {
           childImageSharp {
-            gatsbyImageData
+            gatsbyImageData(quality: 90)
           }
         }
         alternativeText
@@ -134,7 +134,7 @@ export const query = graphql`
         image {
           localFile {
             childImageSharp {
-              gatsbyImageData
+              gatsbyImageData(quality: 90)
             }
           }
           alternativeText
