@@ -84,7 +84,7 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
     data.allStrapiProject.nodes
   )
   const doubledData = heroGalleryData.concat(heroGalleryData)
-  const [galleryData, setGalleryData] = useState(shuffle(doubledData))
+  const [galleryData, setGalleryData] = useState(shuffle(heroGalleryData))
   const resizeHandler = useDebouncedCallback(() => {
     setHireButtonSize(buttonRef.current.getBoundingClientRect())
   }, 200)
