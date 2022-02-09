@@ -129,6 +129,10 @@ a {
         }
         margin: 10px 0;
       }
+      .full-image-container {
+        max-width: fit-content;
+        margin: 0 auto;
+      }
 
       .caption {
         margin: 10px;
