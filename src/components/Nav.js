@@ -46,6 +46,7 @@ const Nav = ({ setDarkMode, darkMode, location }) => {
             className="toggle-theme-button"
             onClick={() => {
               darkMode ? setDarkMode(false) : setDarkMode(true)
+              setMenuClosed(true)
             }}
           >
             <Icon icon={darkMode ? "bi:sun" : "bi:cloud-rain"} width="35" />

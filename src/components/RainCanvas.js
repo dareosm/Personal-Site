@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState, useEffect } from "react"
+import React, { useLayoutEffect, useRef, useState } from "react"
 
 const RainCanvas = ({ buttonSize, location, darkMode }) => {
   const rainCanvasRef = useRef(null)
