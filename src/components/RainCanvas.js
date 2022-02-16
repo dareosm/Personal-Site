@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from "react"
+import React, { useLayoutEffect, useRef, useState, useEffect } from "react"
 
 const RainCanvas = ({ buttonSize, location, darkMode }) => {
   const rainCanvasRef = useRef(null)
@@ -220,21 +220,6 @@ const RainCanvas = ({ buttonSize, location, darkMode }) => {
     }
   }, [ctx, darkMode])
 
-  const assignHeight = () => {
-    if (isBrowser) {
-      return window.document.body.offsetHeight
-    } else {
-      return 1000
-    }
-  }
-  const assignWidth = () => {
-    if (isBrowser) {
-      return window.innerWidth
-    } else {
-      return 1000
-    }
-  }
-
   useLayoutEffect(() => {
     if (rainCanvasRef && !loaded) {
       const rainCanvas = rainCanvasRef.current
@@ -265,12 +250,14 @@ const RainCanvas = ({ buttonSize, location, darkMode }) => {
   }, [location, buttonSize])
 
   return (
-    <canvas
-      ref={rainCanvasRef}
-      style={{ position: "absolute", zIndex: "1" }}
-      height={assignHeight()}
-      width={assignWidth()}
-    ></canvas>
+    isBrowser && (
+      <canvas
+        ref={rainCanvasRef}
+        style={{ position: "absolute", zIndex: "1" }}
+        height={window.document.body.offsetHeight}
+        width={window.innerWidth}
+      ></canvas>
+    )
   )
 }
 
