@@ -1,7 +1,6 @@
 import { Link } from "gatsby"
 import React, { useEffect, useRef, useState } from "react"
 import Seo from "../components/seo"
-import { useDebouncedCallback } from "use-debounce"
 import { useStaticQuery, graphql } from "gatsby"
 import ReactMarkdown from "react-markdown"
 import HeroComponent from "../components/HeroComponent"
@@ -85,9 +84,9 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
   )
   const doubledData = heroGalleryData.concat(heroGalleryData)
   const [galleryData, setGalleryData] = useState(shuffle(heroGalleryData))
-  const resizeHandler = useDebouncedCallback(() => {
+  const resizeHandler = () => {
     setHireButtonSize(buttonRef.current.getBoundingClientRect())
-  }, 200)
+  }
 
   useEffect(() => {
     window.addEventListener("resize", resizeHandler)

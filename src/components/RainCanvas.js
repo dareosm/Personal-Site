@@ -1,7 +1,6 @@
-import React, { useLayoutEffect, useRef, useState, useEffect } from "react"
-import { useDebouncedCallback } from "use-debounce"
+import React, { useLayoutEffect, useRef, useState } from "react"
 
-const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
+const RainCanvas = ({ buttonSize, location, darkMode }) => {
   const rainCanvasRef = useRef(null)
   const [canvasRain, setCanvasRain] = useState(null)
   const [ctx, setCtx] = useState(null)
@@ -14,6 +13,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
   let rainParticleArray = []
   let animation
   let buttonState = undefined
+  const isBrowser = typeof window !== "undefined"
 
   class RainParticle {
     constructor(x, y, buttonState, buttonSize) {
@@ -32,7 +32,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
       }
     }
     rebound() {
-      if (this.y >= pageRef.current.clientHeight - this.size) {
+      if (this.y >= canvasRain.height - this.size) {
         if (!this.onceThrough) this.onceThrough = true
         this.weight = 0 + Math.random() * -1 - 1
         if (!this.touched) {
@@ -194,7 +194,7 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
   }
 
   const animate = () => {
-    ctx.clearRect(0, 0, canvasRain.width, pageRef.current.clientHeight)
+    ctx.clearRect(0, 0, canvasRain.width, canvasRain.height)
     particleArray.forEach(item => {
       item.update()
       // item.update();
@@ -210,26 +210,6 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     }
   }
 
-  const resizeCanvas = () => {
-    rainCanvasRef.current.width = window.innerWidth
-    if (pageRef.current) {
-      rainCanvasRef.current.height = pageRef.current.clientHeight
-    }
-  }
-
-  const resizeHandler = useDebouncedCallback(() => {
-    // canvasRain.width = window.innerWidth
-    // canvasRain.height = pageRef.current.clientHeight
-    resizeCanvas()
-    setCanvasRain(previousState => ({
-      ...previousState,
-      width: window.innerWidth,
-      height: pageRef.current.clientHeight,
-    }))
-
-    reinitParticles()
-  }, 500)
-
   useLayoutEffect(() => {
     if (ctx) {
       if (darkMode) {
@@ -240,13 +220,20 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
     }
   }, [ctx, darkMode])
 
-  useEffect(() => {
-    window.addEventListener("resize", resizeHandler)
-    resizeHandler()
-    return () => {
-      window.removeEventListener("resize", resizeHandler)
+  const assignHeight = () => {
+    if (isBrowser) {
+      return window.document.body.offsetHeight
+    } else {
+      return 1000
     }
-  }, [resizeHandler])
+  }
+  const assignWidth = () => {
+    if (isBrowser) {
+      return window.innerWidth
+    } else {
+      return 1000
+    }
+  }
 
   useLayoutEffect(() => {
     if (rainCanvasRef && !loaded) {
@@ -264,7 +251,6 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
 
   useLayoutEffect(() => {
     if (loaded) {
-      //canvasRain.height has correct values here
       cancelAnimationFrame(animationFrame)
       reinitParticles()
       animate()
@@ -273,20 +259,17 @@ const RainCanvas = ({ pageRef, buttonSize, location, navRef, darkMode }) => {
 
   useLayoutEffect(() => {
     if (loaded) {
-      // canvasRain.height is one update behind current page
       scrollAdjustButtonSize()
       reinitParticles()
     }
   }, [location, buttonSize])
 
-  useLayoutEffect(() => {
-    resizeCanvas()
-  }, [location])
-
   return (
     <canvas
       ref={rainCanvasRef}
       style={{ position: "absolute", zIndex: "1" }}
+      height={assignHeight()}
+      width={assignWidth()}
     ></canvas>
   )
 }

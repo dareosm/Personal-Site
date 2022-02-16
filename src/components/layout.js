@@ -7,7 +7,7 @@
 
 import * as React from "react"
 import PropTypes from "prop-types"
-import { useRef, useState } from "react"
+import { useState } from "react"
 import "../styles/App.scss"
 import Nav from "../components/Nav"
 import Footer from "../components/Footer"
@@ -16,10 +16,8 @@ import { Helmet } from "react-helmet"
 import favicon from "../assets/logo.png"
 
 const Layout = ({ children, location }) => {
-  const pageRef = useRef(null)
   const [hireButtonState, setHireButtonState] = useState(null)
   const [hireButtonSize, setHireButtonSize] = useState(null)
-  const [navRef, setNavRef] = useState(null)
   const [darkMode, setDarkMode] = useState(true)
   const childrenWithProps = React.Children.map(children, child =>
     React.cloneElement(child, {
@@ -36,20 +34,16 @@ const Layout = ({ children, location }) => {
         className={`${
           darkMode ? "dark-theme dark-theme-bg" : "light-theme light-theme-bg"
         } app`}
-        ref={pageRef}
       >
         <Nav
-          setNavRef={setNavRef}
           setDarkMode={setDarkMode}
           darkMode={darkMode}
           location={location}
         />
         <RainCanvas
           location={location}
-          pageRef={pageRef}
           buttonState={hireButtonState}
           buttonSize={hireButtonSize}
-          navRef={navRef}
           darkMode={darkMode}
         />
         <main>{childrenWithProps}</main>

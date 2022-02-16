@@ -1,14 +1,10 @@
-import React, { useEffect, useRef, useState, useLayoutEffect } from "react"
+import React, { useState, useLayoutEffect } from "react"
 import { Link } from "gatsby"
 import cloudsBg from "../assets/cloud-bg.png"
 import { Icon } from "@iconify/react"
 
-const Nav = ({ setNavRef, setDarkMode, darkMode, location }) => {
+const Nav = ({ setDarkMode, darkMode, location }) => {
   const [menuClosed, setMenuClosed] = useState(true)
-  const navRef = useRef(null)
-  useEffect(() => {
-    setNavRef(navRef)
-  }, [navRef])
 
   useLayoutEffect(() => {
     if (!menuClosed) {
@@ -17,7 +13,7 @@ const Nav = ({ setNavRef, setDarkMode, darkMode, location }) => {
   }, [location])
 
   return (
-    <nav ref={navRef} className={`${menuClosed ? "" : "openMenu"}`}>
+    <nav className={`${menuClosed ? "" : "openMenu"}`}>
       <div
         className={`${darkMode ? "dark-theme-nav" : "light-theme-nav"} nav-bg `}
         style={{ backgroundColor: `${darkMode ? "#808080" : "#F3F3F3"}` }}
