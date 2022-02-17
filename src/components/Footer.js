@@ -20,7 +20,7 @@ const Footer = ({ links }) => {
             data.strapiFooter.links.map((item, index) => {
               return (
                 <li key={index}>
-                  <a href={item.title}>{item.title}</a>
+                  <a href={item.url}>{item.title}</a>
                 </li>
               )
             })}
