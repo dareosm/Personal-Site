@@ -6,6 +6,7 @@ import ReactMarkdown from "react-markdown"
 import HeroComponent from "../components/HeroComponent"
 import { isDesktop } from "react-device-detect"
 import { Icon } from "@iconify/react"
+import { useLayoutEffect } from "react"
 
 const Index = ({ setButtonState, setHireButtonSize, location }) => {
   const buttonRef = useRef(null)
@@ -20,7 +21,6 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
                 gatsbyImageData(width: 450)
               }
             }
-            caption
           }
         }
       }
@@ -32,7 +32,6 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
                 gatsbyImageData(width: 250)
               }
             }
-            caption
           }
           video_link
           has_gif
@@ -82,8 +81,7 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
   const heroGalleryData = data.allStrapiExperiment.nodes.concat(
     data.allStrapiProject.nodes
   )
-  const doubledData = heroGalleryData.concat(heroGalleryData)
-  const [galleryData, setGalleryData] = useState(shuffle(heroGalleryData))
+  const [galleryData, setGalleryData] = useState(null)
   const resizeHandler = () => {
     setHireButtonSize(buttonRef.current.getBoundingClientRect())
   }
@@ -95,6 +93,10 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
       window.removeEventListener("resize", resizeHandler)
     }
   }, [location])
+
+  useLayoutEffect(() => {
+    setGalleryData(shuffle(heroGalleryData))
+  }, [])
 
   return (
     <div className="home-content">
@@ -135,6 +137,7 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
           {/* <GatsbyImage className={heroImage} image={heroImage} alt="" /> */}
           <div className="hero-mosaic">
             {isDesktop &&
+              galleryData &&
               galleryData.map((item, index) => {
                 return <HeroComponent data={item} key={index} />
               })}
