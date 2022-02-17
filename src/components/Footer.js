@@ -13,21 +13,21 @@ const Footer = ({ links }) => {
     }
   `)
   return (
-    <footer>
-      {links && (
+    links && (
+      <footer>
         <ul>
           {data &&
             data.strapiFooter.links.map((item, index) => {
               return (
-                <a href={item.url} key={index}>
-                  <li>{item.title}</li>
-                </a>
+                <li key={index}>
+                  <a href={item.title}>{item.title}</a>
+                </li>
               )
             })}
         </ul>
-      )}
-      <p>Copyright 2022 Dareos Meyer</p>
-    </footer>
+        <p>Copyright 2022 Dareos Meyer</p>
+      </footer>
+    )
   )
 }
 

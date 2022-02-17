@@ -69,7 +69,7 @@ function Seo({
       meta={[
         {
           name: `description`,
-          content: site.description,
+          content: seo.description,
         },
         {
           property: `og:title`,

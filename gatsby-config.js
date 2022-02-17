@@ -4,7 +4,7 @@ require("dotenv").config({
 
 module.exports = {
   siteMetadata: {
-    title: `Dareos Meyer's Freelance Portfolio`,
+    title: `Dareos Meyer's Portfolio`,
     description: `If you are seeing this then the web dev (me) has made a boo boo.`,
     author: `dareosMyr`,
     siteUrl: `https://www.dareosmeyer.com`,

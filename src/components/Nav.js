@@ -48,6 +48,7 @@ const Nav = ({ setDarkMode, darkMode, location }) => {
               darkMode ? setDarkMode(false) : setDarkMode(true)
               setMenuClosed(true)
             }}
+            aria-label="Menu Toggle"
           >
             <Icon icon={darkMode ? "bi:sun" : "bi:cloud-rain"} width="35" />
           </button>

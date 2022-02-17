@@ -33,7 +33,8 @@ $color_code-bg-light: #8699b1;
       background-color: $color_main-text-dark;
     }
   }
-  li {
+  li,
+  a {
     &:hover {
       color: $color_text-hover-dark;
     }
@@ -64,6 +65,9 @@ $color_code-bg-light: #8699b1;
   strong {
     color: #69cde8;
   }
+  footer {
+    border-top: 2px solid $color_main-text-dark;
+  }
 }
 
 .light-theme {
@@ -87,7 +91,8 @@ $color_code-bg-light: #8699b1;
     }
   }
 
-  li {
+  li,
+  a {
     &:hover {
       color: $color_text-hover-light;
     }
@@ -117,6 +122,9 @@ $color_code-bg-light: #8699b1;
   }
   strong {
     color: #007d9d;
+  }
+  footer {
+    border-top: 2px solid $color_main-text-light;
   }
 }
 
