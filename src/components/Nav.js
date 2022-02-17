@@ -48,7 +48,7 @@ const Nav = ({ setDarkMode, darkMode, location }) => {
               darkMode ? setDarkMode(false) : setDarkMode(true)
               setMenuClosed(true)
             }}
-            aria-label="Menu Toggle"
+            aria-label="Visual theme toggle"
           >
             <Icon icon={darkMode ? "bi:sun" : "bi:cloud-rain"} width="35" />
           </button>
@@ -58,6 +58,7 @@ const Nav = ({ setDarkMode, darkMode, location }) => {
           onClick={() => {
             menuClosed ? setMenuClosed(false) : setMenuClosed(true)
           }}
+          aria-label="Navigation menu toggle"
         >
           <div className={`btn ${menuClosed ? "not-active" : "active"}`}>
             <span></span>
