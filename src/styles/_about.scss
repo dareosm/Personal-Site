@@ -52,12 +52,11 @@
         height: 40px;
         background-color: transparent;
         border: 0;
-        border-bottom: 2px solid white;
-        color: white;
+        border-bottom: 3px solid;
       }
       input.success,
       textarea.success {
-        border-color: #04d804;
+        border-color: #00b900;
         // box-shadow: 0px 0px 3px #04d804;
       }
       input.error,
@@ -69,10 +68,8 @@
         height: 200px;
         width: 100%;
         display: block;
-        background-color: $color_hero-bg-dark;
         border: 0;
-        border-bottom: 2px solid white;
-        color: white;
+        border-bottom: 3px solid;
       }
       .recaptcha {
         margin-top: 30px;

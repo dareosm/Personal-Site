@@ -68,6 +68,15 @@ $color_code-bg-light: #8699b1;
   footer {
     border-top: 2px solid $color_main-text-dark;
   }
+  input,
+  textarea {
+    color: $color_main-text-dark;
+    border-color: $color_main-text-dark;
+  }
+  textarea {
+    transition: background-color 500ms ease;
+    background-color: $color_hero-bg-dark;
+  }
 }
 
 .light-theme {
@@ -125,6 +134,15 @@ $color_code-bg-light: #8699b1;
   }
   footer {
     border-top: 2px solid $color_main-text-light;
+  }
+  input,
+  textarea {
+    color: $color_main-text-light;
+    border-color: $color_main-text-light;
+  }
+  textarea {
+    transition: background-color 500ms ease;
+    background-color: $color_hero-bg-light;
   }
 }
 
