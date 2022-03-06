@@ -4,6 +4,7 @@ import Seo from "../components/seo"
 import { Icon } from "@iconify/react"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
+import ContactForm from "../components/ContactForm"
 
 const About = () => {
   const data = useStaticQuery(graphql`
@@ -69,6 +70,10 @@ const About = () => {
                 )
               })}
             </ul>
+            <div className="contact-form">
+              <h3>Contact Me:</h3>
+              <ContactForm />
+            </div>
           </div>
         </main>
       </div>
