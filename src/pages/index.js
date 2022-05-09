@@ -123,7 +123,7 @@ const Index = ({ setButtonState, setHireButtonSize, location }) => {
                 setButtonState(false)
               }}
             >
-              HIRE ME
+              Reach out
             </button>
           </Link>
         </div>
