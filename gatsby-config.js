@@ -16,7 +16,7 @@ module.exports = {
     {
       resolve: `gatsby-source-strapi`,
       options: {
-        apiURL: process.env.DEPLOY_URL,
+        apiURL: process.env.CMS_URL,
         queryLimit: 1000,
         collectionTypes: ["experiment", "project"],
         singleTypes: [
